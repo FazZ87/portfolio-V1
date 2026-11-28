@@ -1,0 +1,50 @@
+/* =====================================================================
+   UTILS.JS — petites fonctions utilitaires partagées
+   ===================================================================== */
+
+/**
+ * Protège un texte avant de l'insérer dans le HTML
+ * (évite qu'un « < » ou un « & » casse la page).
+ */
+export function escapeHtml(text = '') {
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return frenchSpacing(String(text)).replace(/[&<>"']/g, (char) => map[char]);
+}
+
+/**
+ * Typographie française : espace insécable avant ? ! : ; » % et ·
+ * (évite qu'un « ? » se retrouve tout seul en début de ligne).
+ */
+export function frenchSpacing(text = '') {
+  return text.replace(/ ([?!:;»%·])/g, '\u00A0$1').replace(/« /g, '«\u00A0');
+}
+
+/**
+ * Comme escapeHtml, mais transforme les *mots entre étoiles*
+ * en mots surlignés (classe .hl).
+ */
+export function richText(text = '') {
+  return escapeHtml(text).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+}
+
+/** Attributs pour un lien qui s'ouvre dans un nouvel onglet. */
+export const EXTERNAL = 'target="_blank" rel="noopener noreferrer"';
+
+/** Transforme un numéro « 06 00 00 00 00 » en lien tel:+33600000000 */
+export function phoneHref(phone = '') {
+  const digits = phone.replace(/[^\d+]/g, '');
+  return digits.startsWith('0') ? `tel:+33${digits.slice(1)}` : `tel:${digits}`;
+}
+
+/** true si l'utilisateur a demandé à réduire les animations. */
+export function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** Lit une durée définie dans tokens.css (ex. '--delay-welcome') en millisecondes. */
+export function cssDuration(name) {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  if (raw.endsWith('ms')) return parseFloat(raw);
+  if (raw.endsWith('s')) return parseFloat(raw) * 1000;
+  return 0;
+}

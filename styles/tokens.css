@@ -1,0 +1,164 @@
+/* =====================================================================
+   TOKENS.CSS — TOUT le design du site est ici.
+   ---------------------------------------------------------------------
+   Change une valeur ici → elle change partout sur le site.
+   Organisation :
+     1. Palette (les couleurs brutes)
+     2. Rôles (à quoi sert chaque couleur)  ← le plus utile à modifier
+     3. Typographie
+     4. Espacements & mise en page
+     5. Formes (rayons, bordures, relief)
+     6. Animations
+   ===================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------
+     1. PALETTE — couleurs du design fourni
+     --------------------------------------------------------------- */
+  --color-eager-green: #58cc02;      /* vert signature : aplats, boutons, barre pipeline */
+  --color-eager-green-hover: #61e002;/* extrapolé : survol des boutons verts */
+  --color-eager-green-edge: #46a302; /* extrapolé : bord « relief » sous les boutons verts */
+  --color-storybook-green: #d7ffb8;  /* fond vert très clair */
+  --color-fresh-leaf: #a5ed6e;       /* vert clair : soulignés, détails */
+  --color-spark-blue: #1cb0f6;       /* bleu vif : détails décoratifs */
+  --color-spark-blue-edge: #1899d6;  /* extrapolé */
+  --color-night-ink: #000437;        /* encre nuit : texte sur fond vert, surfaces sombres */
+  --color-paper-white: #ffffff;      /* fond de page */
+  --color-charcoal: #4b4b4b;         /* titres et textes forts */
+  --color-faded-gray: #afafaf;       /* bordures de boutons secondaires */
+
+  /* Variantes ACCESSIBLES (contraste ≥ WCAG AA sur fond blanc) */
+  --color-green-ink: #3f9b00;        /* vert des grands titres (3,6:1, OK ≥ 24px) */
+  --color-green-ink-strong: #367f00; /* vert des petits textes (5:1) */
+  --color-link-blue: #0b7bb5;        /* bleu des liens et boutons secondaires (4,7:1) */
+  --color-pencil-gray: #6f6f6f;      /* gris des paragraphes (5:1) — design : #777 */
+
+  /* Neutres extrapolés */
+  --color-line-gray: #e5e5e5;        /* bordures des cartes */
+  --color-cloud-gray: #f7f7f7;       /* fonds très légers */
+  --color-blue-wash: #ddf4ff;        /* fond bleu très clair (badge « en cours ») */
+
+  /* ---------------------------------------------------------------
+     2. RÔLES — modifie plutôt ici pour changer le look
+     --------------------------------------------------------------- */
+  --bg-page: var(--color-paper-white);
+  --bg-surface: var(--color-paper-white);
+  --bg-soft: var(--color-cloud-gray);
+  --bg-highlight: var(--color-storybook-green);
+  --bg-accent: var(--color-eager-green);
+
+  --text-strong: var(--color-charcoal);
+  --text-body: var(--color-pencil-gray);
+  --text-heading-accent: var(--color-green-ink);
+  --text-accent-small: var(--color-green-ink-strong);
+  --text-on-accent: var(--color-night-ink);
+  --text-link: var(--color-link-blue);
+
+  --border-default: var(--color-line-gray);
+  --border-strong: var(--color-faded-gray);
+  --focus-ring-color: var(--color-link-blue);
+
+  /* ---------------------------------------------------------------
+     3. TYPOGRAPHIE
+     Police : Nunito (remplace les polices propriétaires du design),
+     hébergée avec le site — aucun appel à Google.
+     --------------------------------------------------------------- */
+  --font-display: 'Nunito Variable', 'Nunito', ui-rounded, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Nunito Variable', 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;   /* grands titres */
+
+  /* Tailles — clamp(min mobile, fluide, max desktop) */
+  --text-caption: 13px;
+  --text-small: 14px;
+  --text-nav-label: 15px;
+  --text-body-size: 17px;
+  --text-subheading: 19px;
+  --text-heading-sm: clamp(24px, 1.6vw + 18px, 32px);
+  --text-heading: clamp(34px, 2.6vw + 24px, 48px);
+  --text-display: clamp(40px, 4.4vw + 24px, 64px);
+
+  /* Interlignages */
+  --leading-tight: 1.18;     /* textes courts (design) */
+  --leading-caption: 1.23;
+  --leading-nav-label: 1.33;
+  --leading-heading: 1.2;
+  --leading-prose: 1.5;      /* extrapolé : paragraphes longs, plus lisibles */
+
+  /* Espacement des lettres */
+  --tracking-heading: -0.02em;
+  --tracking-caps: 0.053em;  /* labels en MAJUSCULES */
+
+  /* ---------------------------------------------------------------
+     4. ESPACEMENTS & MISE EN PAGE (base 4 px)
+     --------------------------------------------------------------- */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+
+  --page-max-width: 1200px;
+  --page-gutter: clamp(16px, 3vw, 32px);       /* marge sur les côtés */
+  --section-gap: clamp(80px, 9vw, 120px);      /* espace entre sections */
+  --card-padding: clamp(16px, 2vw, 24px);
+  --element-gap: 12px;
+
+  --header-height: 64px;
+  --header-height-desktop: 76px;
+
+  /* ---------------------------------------------------------------
+     5. FORMES — rayons, bordures, relief « sticker »
+     --------------------------------------------------------------- */
+  --radius-sm: 12px;          /* boutons, liens, pastilles (design) */
+  --radius-card: 16px;        /* extrapolé : cartes */
+  --radius-round: 999px;      /* cercles */
+
+  --border-width: 2px;        /* bordures épaisses du design */
+  --relief-size: 4px;         /* hauteur du relief sous les boutons */
+  --relief-primary: 0 var(--relief-size) 0 var(--color-eager-green-edge);
+  --relief-secondary: 0 var(--relief-size) 0 var(--border-strong);
+  --relief-card: 0 var(--relief-size) 0 var(--border-default);
+
+  --focus-ring: 3px solid var(--focus-ring-color);
+  --focus-offset: 3px;
+
+  /* ---------------------------------------------------------------
+     6. ANIMATIONS
+     --------------------------------------------------------------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+  --duration-flip: 700ms;
+  --delay-notification: 700ms;   /* avant l'apparition de la notif */
+  --delay-welcome: 1500ms;       /* avant « Bienvenue, c'est toi le lead » */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Couches (z-index) */
+  --z-header: 100;
+  --z-dropdown: 110;
+  --z-modal: 200;
+}
+
+/* Animations réduites si l'utilisateur le demande dans son système */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+    --duration-flip: 1ms;
+    --delay-notification: 0ms;
+    --delay-welcome: 0ms;
+  }
+}

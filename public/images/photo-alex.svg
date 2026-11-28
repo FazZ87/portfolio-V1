@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- PLACEHOLDER : remplace ce fichier par ta photo (carrée, 480×480 px conseillé) -->
+  <rect width="240" height="240" fill="#d7ffb8"/>
+  <circle cx="120" cy="96" r="44" fill="#a5ed6e" stroke="#000437" stroke-width="5"/>
+  <path d="M42 214c8-44 40-66 78-66s70 22 78 66" fill="#a5ed6e" stroke="#000437" stroke-width="5" stroke-linecap="round"/>
+  <rect x="44" y="196" width="152" height="32" rx="10" fill="#fff" stroke="#000437" stroke-width="3"/>
+  <text x="120" y="218" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="16" fill="#4b4b4b">Ta photo ici</text>
+</svg>

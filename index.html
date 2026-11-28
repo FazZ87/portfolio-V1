@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  INDEX.HTML — squelette de la page.
+  ⚠️ Aucun texte ici : tout vient de src/content.js.
+  Les {{…}} sont remplis automatiquement par vite.config.js.
+-->
+<html lang="{{site.lang}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{site.title}}</title>
+    <meta name="description" content="{{site.description}}" />
+    <meta name="theme-color" content="#58cc02" />
+    <link rel="canonical" href="{{site.url}}/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Partage sur LinkedIn, WhatsApp, etc. (Open Graph) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="{{site.title}}" />
+    <meta property="og:description" content="{{site.description}}" />
+    <meta property="og:url" content="{{site.url}}/" />
+    <meta property="og:image" content="{{site.url}}{{site.ogImage}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Indique au CSS que le JavaScript est actif (pour les animations) -->
+    <script>document.documentElement.classList.add('js')</script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="app"><!--app--></div>
+  </body>
+</html>
