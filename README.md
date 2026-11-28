@@ -58,12 +58,10 @@ Pour récupérer les dernières modifications depuis GitHub : `git pull` puis `n
 
 À l'arrivée sur le site, une feuille de papier avec ton nom se déchire en deux pour révéler l'accueil.
 
-- Elle ne joue qu'**une fois par visite** : si on recharge la page, elle ne revient pas (`oncePerSession: false` pour la voir à chaque fois, pratique pour la tester).
+- Elle joue **à chaque chargement** de la page, et la page repart alors du haut. Mets `oncePerSession: true` pour ne la montrer qu'une fois par visite.
 - Un clic, une touche ou un coup de molette la passe.
 - Elle est désactivée automatiquement pour les personnes qui préfèrent moins d'animations.
 - `enabled: false` dans `content.js` la supprime complètement.
-
-> Pour la revoir pendant tes tests : ouvre le site dans un nouvel onglet (ou une fenêtre de navigation privée).
 
 ### Changer ma photo
 

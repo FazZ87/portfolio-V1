@@ -37,7 +37,12 @@
           var enabled = '{{intro.enabled}}' === 'true';
           var once = '{{intro.oncePerSession}}' === 'true';
           var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (!enabled || calm || (once && sessionStorage.getItem('intro-seen'))) root.classList.add('intro-skip');
+          if (!enabled || calm || (once && sessionStorage.getItem('intro-seen'))) {
+            root.classList.add('intro-skip');
+          } else if ('scrollRestoration' in history) {
+            // l'intro joue : on repart du haut de la page après un rechargement
+            history.scrollRestoration = 'manual';
+          }
         } catch (e) {
           root.classList.add('intro-skip');
         }
