@@ -1,16 +1,16 @@
 /* =====================================================================
-   FOOTER — liens + phrase de fin
+   FOOTER — liens + petit mot de fin (réutilisé sur les mentions légales)
    ===================================================================== */
-import { escapeHtml, richText, EXTERNAL } from '../utils.js';
+import { escapeHtml, EXTERNAL } from '../utils.js';
 
-export function renderFooter(content) {
+export function renderFooter(content, { homeHref = '' } = {}) {
   const { footer, links, site } = content;
   return `
   <footer class="footer">
-    <div class="footer__panel">
-      <p class="footer__phrase">${richText(footer.phrase)}</p>
-      <nav class="footer__nav" aria-label="${escapeHtml(footer.linksTitle)}">
-        <ul role="list">
+    <div class="footer__inner container">
+      <p class="footer__thanks">${escapeHtml(footer.thanks)}</p>
+      <nav aria-label="${escapeHtml(footer.linksTitle)}">
+        <ul class="footer__links" role="list">
           <li><a href="${escapeHtml(links.linkedin)}" ${EXTERNAL}>${escapeHtml(footer.links.linkedin)}<span class="visually-hidden"> ${escapeHtml(site.newTab)}</span></a></li>
           <li><a href="mailto:${escapeHtml(links.email)}">${escapeHtml(footer.links.email)}</a></li>
           <li><a href="${escapeHtml(links.cv)}" download>${escapeHtml(footer.links.cv)}</a></li>
@@ -18,8 +18,8 @@ export function renderFooter(content) {
         </ul>
       </nav>
       <div class="footer__bottom">
-        <p>${escapeHtml(footer.copyright)}</p>
-        <a href="#prospection">${escapeHtml(footer.backToTop)}</a>
+        <p>${escapeHtml(footer.copyright)} · ${escapeHtml(footer.madeWith)}</p>
+        <a href="${homeHref}#accueil">${escapeHtml(footer.backToTop)}</a>
       </div>
     </div>
   </footer>`;

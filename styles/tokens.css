@@ -1,85 +1,82 @@
 /* =====================================================================
    TOKENS.CSS — TOUT le design du site est ici.
    ---------------------------------------------------------------------
+   Style : « scrapbook papier » — fond crème, titres serif littéraires,
+   papiers déchirés pastel, scotch, grain, ombres douces et profondes.
    Change une valeur ici → elle change partout sur le site.
-   Style : « SaaS premium chaleureux » — fond papier, titres serif,
-   blocs pastel très arrondis, ombres douces, fausses interfaces produit.
    Organisation :
-     1. Palette (couleurs brutes)
+     1. Palette (couleurs du design fourni)
      2. Rôles (à quoi sert chaque couleur)  ← le plus utile à modifier
      3. Typographie
      4. Espacements & mise en page
-     5. Formes, ombres, textures
-     6. Avatar (couleurs de ton avatar : peau, cheveux, tenue)
-     7. Animations
+     5. Formes & ombres
+     6. Textures papier (grain, bords déchirés, lignes, quadrillage)
+     7. Avatar (couleurs de ton avatar)
+     8. Animations
    ===================================================================== */
 
 :root {
   /* ---------------------------------------------------------------
-     1. PALETTE
+     1. PALETTE (valeurs du design fourni)
      --------------------------------------------------------------- */
-  --color-paper: #fcf9f7;       /* fond de page, blanc cassé chaud */
+  --color-canvas: #fff3e7;       /* fond papier crème */
+  --color-ink: #030302;          /* texte, boutons pleins */
   --color-white: #ffffff;
-  --color-ink: #141412;         /* texte principal, boutons noirs */
-  --color-ink-soft: #3b3935;    /* texte fort secondaire */
-  --color-stone: #6b6762;       /* texte courant (contraste 5:1) */
-  --color-pebble: #a29d96;      /* détails décoratifs uniquement */
-  --color-line: #ebe5df;        /* bordures fines */
-  --color-mist: #f4efea;        /* fonds très légers */
+  --color-linen: #f7f7f7;
+  --color-cloud: #efefef;
+  --color-ash: #e1e1e1;          /* bordures */
+  --color-stone: #bebbba;        /* détails décoratifs seulement (contraste faible) */
+  --color-graphite: #41413f;     /* textes secondaires appuyés */
+  --color-mint: #9bd8a9;
+  --color-marigold: #fde99b;
+  --color-periwinkle: #b8caf5;
+  --color-sky: #9ed4ef;
+  --color-sky-light: #d1eef9;
+  --color-papaya: #ff4500;       /* petits cadres / accents d'illustration */
+  --color-azure: #0087ff;        /* icônes interactives */
 
-  /* Pastels des grands blocs (avec un léger grain) */
-  --color-sky: #c4def5;
-  --color-sky-deep: #9cc8ee;
-  --color-lavender: #cdd3f8;
-  --color-butter: #f6e8ad;
-  --color-peach: #fde3d1;
-  --color-mint: #cfeedd;
-  --color-rose: #f7d5dd;
+  /* Extrapolés (accessibilité, nuances) */
+  --color-muted: #6e6a66;        /* texte courant secondaire (contraste 4,8:1 sur le crème) */
+  --color-canvas-deep: #f6e6d5;  /* crème un peu plus soutenu */
+  --color-mint-soft: #d9f1df;
+  --color-marigold-soft: #fff6cf;
+  --color-periwinkle-soft: #e3ebfc;
 
-  /* Accents */
-  --color-cobalt: #2f5bea;      /* liens, étape active (5,5:1) */
-  --color-cobalt-soft: #e3e9fd;
-  --color-green: #1a8a4a;       /* « gagné », étapes validées (4,9:1) */
-  --color-green-bright: #35c46d;/* points « en ligne », remplissages */
-  --color-green-soft: #dff5e7;
-  --color-amber: #b26a00;
-  --color-amber-soft: #fdf0d8;
+  /* Couleurs réservées aux illustrations (avatar) */
+  --color-green: #2f9e55;
+  --color-green-bright: #2fbf5f;
+  --color-rose: #f7b5c5;
+  --color-amber: var(--color-papaya);
+  --color-butter: var(--color-marigold);
+  --color-cobalt: var(--color-azure);
 
   /* ---------------------------------------------------------------
      2. RÔLES
      --------------------------------------------------------------- */
-  --bg-page: var(--color-paper);
+  --bg-page: var(--color-canvas);
   --bg-surface: var(--color-white);
-  --bg-soft: var(--color-mist);
-  --bg-hero: var(--color-sky);
-  --bg-glass: rgb(255 255 255 / 0.72);
+  --bg-soft: var(--color-linen);
+  --bg-hero: linear-gradient(in oklab, var(--color-sky) 0%, var(--color-sky-light) 100%);
+  --bg-dark: var(--color-ink);
 
   --text-strong: var(--color-ink);
-  --text-body: var(--color-stone);
-  --text-soft: var(--color-ink-soft);
-  --text-accent: var(--color-cobalt);
-  --text-success: var(--color-green);
+  --text-soft: var(--color-graphite);
+  --text-body: var(--color-muted);
   --text-on-dark: var(--color-white);
+  --text-link: var(--color-ink);
 
   --btn-primary-bg: var(--color-ink);
   --btn-primary-text: var(--color-white);
-  --btn-secondary-bg: var(--color-white);
-  --btn-secondary-text: var(--color-ink);
-
-  --border-default: var(--color-line);
-  --focus-ring-color: var(--color-cobalt);
-
-  --thread-track: var(--color-line);
-  --thread-fill: var(--color-ink);
-  --thread-node-done: var(--color-green);
+  --border-default: var(--color-ash);
+  --focus-ring-color: var(--color-azure);
 
   /* ---------------------------------------------------------------
      3. TYPOGRAPHIE
-     Titres : Instrument Serif (élégant, éditorial)
-     Texte  : Inter (sobre, très lisible)
-     Les 2 polices sont hébergées avec le site, sans appel à Google.
+     Titres : Source Serif 4 (remplace « Untitled Serif »)
+     Texte  : Inter (remplace « Untitled Sans »)
+     Polices hébergées avec le site, sans appel à Google.
      --------------------------------------------------------------- */
-  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Lora, Georgia, Cambria, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --font-weight-regular: 400;
@@ -87,78 +84,106 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* Tailles — clamp(min mobile, fluide, max grand écran) */
-  --text-caption: 12.5px;
-  --text-small: 14px;
-  --text-ui: 15px;
-  --text-body-size: 17px;
-  --text-lead: clamp(18px, 0.5vw + 16px, 21px);
-  --text-heading-sm: clamp(26px, 1.5vw + 20px, 34px);
-  --text-heading: clamp(38px, 3.4vw + 24px, 64px);
-  --text-display: clamp(46px, 5.6vw + 22px, 96px);
+  /* Tailles (fluides : min mobile → max grand écran) */
+  --text-caption: 12px;
+  --text-body-sm: 14px;
+  --text-body-size: 16px;
+  --text-lead: clamp(17px, 0.4vw + 15.5px, 20px);
+  --text-subheading: 24px;
+  --text-heading-sm: clamp(28px, 1vw + 22px, 36px);
+  --text-heading: clamp(36px, 1.6vw + 28px, 46px);
+  --text-heading-lg: clamp(40px, 2.6vw + 28px, 56px);
+  --text-display: clamp(44px, 4vw + 26px, 72px);
 
-  --leading-tight: 1.2;
-  --leading-display: 1;
-  --leading-heading: 1.05;
-  --leading-prose: 1.6;
+  --leading-caption: 1.5;
+  --leading-body: 1.5;
+  --leading-subheading: 1.4;
+  --leading-heading: 1.1;
+  --leading-display: 1.05;
 
-  --tracking-display: -0.012em;
-  --tracking-ui: -0.011em;
-  --tracking-caps: 0.06em;
+  --tracking-caption: 0.01em;
+  --tracking-body: -0.015em;
+  --tracking-subheading: -0.03em;
+  --tracking-heading: -0.03em;
+  --tracking-display: -0.04em;
 
   /* ---------------------------------------------------------------
      4. ESPACEMENTS & MISE EN PAGE (base 4 px)
      --------------------------------------------------------------- */
-  --space-4: 4px;
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
-  --space-20: 20px;
-  --space-24: 24px;
-  --space-32: 32px;
-  --space-40: 40px;
-  --space-48: 48px;
-  --space-64: 64px;
-  --space-80: 80px;
-  --space-96: 96px;
-  --space-128: 128px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-60: 60px;
+  --spacing-80: 80px;
+  --spacing-120: 120px;
 
-  --page-max-width: 1200px;
+  --page-max-width: 1280px;
+  --content-max-width: 1120px;
   --page-gutter: clamp(20px, 4vw, 40px);
-  --panel-inset: clamp(8px, 1.4vw, 20px);     /* marge des grands blocs pastel */
-  --section-gap: clamp(96px, 11vw, 160px);
-  --nav-offset: 12px;                          /* distance nav ↔ haut de l'écran */
+  --panel-inset: clamp(8px, 1.4vw, 20px);
+  --section-gap: clamp(96px, 10vw, 140px);
+  --nav-offset: 14px;
   --nav-height: 60px;
-  --thread-indent: 88px;                       /* décalage du contenu à droite du fil */
 
   /* ---------------------------------------------------------------
-     5. FORMES, OMBRES, TEXTURES
+     5. FORMES & OMBRES (valeurs du design fourni)
      --------------------------------------------------------------- */
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
-  --radius-xl: 36px;
-  --radius-pill: 999px;
+  --radius-sm: 8px;
+  --radius-input: 14px;
+  --radius-button: 14px;
+  --radius-card: 20px;
+  --radius-card-lg: 24px;
+  --radius-panel: 32px;
+  --radius-pill: 9999px;
 
-  --shadow-sm: 0 1px 2px rgb(20 20 18 / 0.06);
-  --shadow-md: 0 1px 2px rgb(20 20 18 / 0.05), 0 10px 28px -8px rgb(20 20 40 / 0.14);
-  --shadow-lg: 0 2px 4px rgb(20 20 18 / 0.04), 0 28px 64px -16px rgb(20 20 50 / 0.28);
-  --shadow-nav: 0 1px 1px rgb(20 20 18 / 0.04), 0 12px 32px -12px rgb(20 20 50 / 0.18);
-
-  --blur-glass: blur(18px) saturate(1.5);
-
-  /* Grain « papier » posé sur les blocs pastel (mettre none pour l'enlever) */
-  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --texture-opacity: 0.18;
+  --shadow-xl: rgb(0 0 0 / 0.01) 0 50px 40px 0, rgb(0 0 0 / 0.02) 0 50px 40px 0, rgb(0 0 0 / 0.05) 0 20px 40px 0, rgb(0 0 0 / 0.08) 0 3px 10px 0;
+  --shadow-md: rgb(0 0 0 / 0.1) 0 12px 12px 2px, rgb(0 0 0 / 0.06) 0 2px 4px -1px;
+  --shadow-md-2: rgb(0 0 0 / 0.08) 0 4px 16px 0;
+  --shadow-sm: rgb(0 0 0 / 0.1) 0 4px 6px -1px, rgb(0 0 0 / 0.1) 0 2px 4px -2px;
+  --shadow-subtle: rgb(0 0 0 / 0.1) 0 1px 3px 0, rgb(0 0 0 / 0.1) 0 1px 2px -1px;
+  /* ombre d'un morceau de papier posé (suit sa forme déchirée) */
+  --shadow-paper: drop-shadow(0 1px 1px rgb(0 0 0 / 0.12)) drop-shadow(0 10px 18px rgb(0 0 0 / 0.08));
 
   --focus-ring: 2px solid var(--focus-ring-color);
   --focus-offset: 3px;
 
   /* ---------------------------------------------------------------
-     6. AVATAR — adapte-le à ton look !
+     6. TEXTURES PAPIER
      --------------------------------------------------------------- */
-  --avatar-bg: var(--color-sky);
+  /* Grain (mets « none » pour l'enlever) */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-grain-opacity: 0.12;
+
+  /* Papier ligné (cahier) */
+  --texture-lines: repeating-linear-gradient(to bottom, transparent 0 31px, rgb(120 140 200 / 0.35) 31px 32px);
+  /* Papier quadrillé */
+  --texture-grid: linear-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgb(0 0 0 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px;
+  /* Papier à points */
+  --texture-dots: radial-gradient(rgb(0 0 0 / 0.16) 1.2px, transparent 1.6px) 0 0 / 16px 16px;
+
+  /* Bords déchirés : motifs qui se répètent (taille fixe en px)
+     « a » et « b » = deux déchirures différentes */
+  --edge-size: 12px;
+  --edge-a-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12'%3E%3Cpath d='M0 12 L0.0 4.9 L7.5 6.4 L16.1 7.7 L24.6 5.2 L30.4 7.5 L37.3 9.5 L41.0 9.3 L45.5 9.5 L51.9 7.0 L56.2 5.8 L64.7 7.2 L68.7 8.7 L72.5 9.4 L76.3 6.8 L84.5 5.3 L88.8 7.8 L97.0 6.7 L105.8 6.9 L112.9 5.3 L121.5 6.3 L130.3 8.4 L135.1 7.7 L139.1 5.8 L142.5 4.8 L149.1 2.2 L156.2 1.4 L161.0 3.0 L166.9 2.1 L172.8 3.1 L176.2 5.6 L179.3 6.9 L187.4 4.4 L195.1 3.7 L201.6 1.1 L204.8 0.6 L213.6 0.6 L221.1 2.8 L229.8 2.0 L234.0 2.2 L240.0 4.9 L240 12 Z'/%3E%3C/svg%3E");
+  --edge-a-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12'%3E%3Cpath transform='matrix%281 0 0 -1 0 12%29' d='M0 12 L0.0 4.9 L7.5 6.4 L16.1 7.7 L24.6 5.2 L30.4 7.5 L37.3 9.5 L41.0 9.3 L45.5 9.5 L51.9 7.0 L56.2 5.8 L64.7 7.2 L68.7 8.7 L72.5 9.4 L76.3 6.8 L84.5 5.3 L88.8 7.8 L97.0 6.7 L105.8 6.9 L112.9 5.3 L121.5 6.3 L130.3 8.4 L135.1 7.7 L139.1 5.8 L142.5 4.8 L149.1 2.2 L156.2 1.4 L161.0 3.0 L166.9 2.1 L172.8 3.1 L176.2 5.6 L179.3 6.9 L187.4 4.4 L195.1 3.7 L201.6 1.1 L204.8 0.6 L213.6 0.6 L221.1 2.8 L229.8 2.0 L234.0 2.2 L240.0 4.9 L240 12 Z'/%3E%3C/svg%3E");
+  --edge-a-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='240'%3E%3Cpath transform='matrix%280 1 1 0 0 0%29' d='M0 12 L0.0 4.9 L7.5 6.4 L16.1 7.7 L24.6 5.2 L30.4 7.5 L37.3 9.5 L41.0 9.3 L45.5 9.5 L51.9 7.0 L56.2 5.8 L64.7 7.2 L68.7 8.7 L72.5 9.4 L76.3 6.8 L84.5 5.3 L88.8 7.8 L97.0 6.7 L105.8 6.9 L112.9 5.3 L121.5 6.3 L130.3 8.4 L135.1 7.7 L139.1 5.8 L142.5 4.8 L149.1 2.2 L156.2 1.4 L161.0 3.0 L166.9 2.1 L172.8 3.1 L176.2 5.6 L179.3 6.9 L187.4 4.4 L195.1 3.7 L201.6 1.1 L204.8 0.6 L213.6 0.6 L221.1 2.8 L229.8 2.0 L234.0 2.2 L240.0 4.9 L240 12 Z'/%3E%3C/svg%3E");
+  --edge-a-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='240'%3E%3Cpath transform='matrix%280 1 -1 0 12 0%29' d='M0 12 L0.0 4.9 L7.5 6.4 L16.1 7.7 L24.6 5.2 L30.4 7.5 L37.3 9.5 L41.0 9.3 L45.5 9.5 L51.9 7.0 L56.2 5.8 L64.7 7.2 L68.7 8.7 L72.5 9.4 L76.3 6.8 L84.5 5.3 L88.8 7.8 L97.0 6.7 L105.8 6.9 L112.9 5.3 L121.5 6.3 L130.3 8.4 L135.1 7.7 L139.1 5.8 L142.5 4.8 L149.1 2.2 L156.2 1.4 L161.0 3.0 L166.9 2.1 L172.8 3.1 L176.2 5.6 L179.3 6.9 L187.4 4.4 L195.1 3.7 L201.6 1.1 L204.8 0.6 L213.6 0.6 L221.1 2.8 L229.8 2.0 L234.0 2.2 L240.0 4.9 L240 12 Z'/%3E%3C/svg%3E");
+  --edge-b-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12'%3E%3Cpath d='M0 12 L0.0 4.9 L3.2 3.7 L7.5 5.0 L14.5 7.0 L18.1 6.6 L21.2 5.1 L27.3 2.7 L31.5 3.5 L37.7 2.0 L44.3 3.6 L47.3 5.2 L54.5 4.4 L58.4 6.8 L63.5 4.6 L67.0 6.4 L73.7 8.0 L81.0 8.2 L89.9 7.6 L96.2 9.3 L102.9 9.5 L109.4 9.5 L112.6 8.1 L117.4 5.9 L121.8 3.8 L126.4 4.5 L131.6 3.9 L135.9 2.6 L144.5 3.4 L151.2 1.7 L158.5 0.6 L163.8 3.1 L170.7 3.4 L177.8 5.2 L185.4 3.8 L188.6 2.9 L193.2 1.4 L201.9 3.3 L206.8 4.1 L212.1 6.3 L217.9 5.1 L222.4 5.4 L226.9 5.8 L234.0 5.3 L240.0 4.9 L240 12 Z'/%3E%3C/svg%3E");
+  --edge-b-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12'%3E%3Cpath transform='matrix%281 0 0 -1 0 12%29' d='M0 12 L0.0 4.9 L3.2 3.7 L7.5 5.0 L14.5 7.0 L18.1 6.6 L21.2 5.1 L27.3 2.7 L31.5 3.5 L37.7 2.0 L44.3 3.6 L47.3 5.2 L54.5 4.4 L58.4 6.8 L63.5 4.6 L67.0 6.4 L73.7 8.0 L81.0 8.2 L89.9 7.6 L96.2 9.3 L102.9 9.5 L109.4 9.5 L112.6 8.1 L117.4 5.9 L121.8 3.8 L126.4 4.5 L131.6 3.9 L135.9 2.6 L144.5 3.4 L151.2 1.7 L158.5 0.6 L163.8 3.1 L170.7 3.4 L177.8 5.2 L185.4 3.8 L188.6 2.9 L193.2 1.4 L201.9 3.3 L206.8 4.1 L212.1 6.3 L217.9 5.1 L222.4 5.4 L226.9 5.8 L234.0 5.3 L240.0 4.9 L240 12 Z'/%3E%3C/svg%3E");
+  --edge-b-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='240'%3E%3Cpath transform='matrix%280 1 1 0 0 0%29' d='M0 12 L0.0 4.9 L3.2 3.7 L7.5 5.0 L14.5 7.0 L18.1 6.6 L21.2 5.1 L27.3 2.7 L31.5 3.5 L37.7 2.0 L44.3 3.6 L47.3 5.2 L54.5 4.4 L58.4 6.8 L63.5 4.6 L67.0 6.4 L73.7 8.0 L81.0 8.2 L89.9 7.6 L96.2 9.3 L102.9 9.5 L109.4 9.5 L112.6 8.1 L117.4 5.9 L121.8 3.8 L126.4 4.5 L131.6 3.9 L135.9 2.6 L144.5 3.4 L151.2 1.7 L158.5 0.6 L163.8 3.1 L170.7 3.4 L177.8 5.2 L185.4 3.8 L188.6 2.9 L193.2 1.4 L201.9 3.3 L206.8 4.1 L212.1 6.3 L217.9 5.1 L222.4 5.4 L226.9 5.8 L234.0 5.3 L240.0 4.9 L240 12 Z'/%3E%3C/svg%3E");
+  --edge-b-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='240'%3E%3Cpath transform='matrix%280 1 -1 0 12 0%29' d='M0 12 L0.0 4.9 L3.2 3.7 L7.5 5.0 L14.5 7.0 L18.1 6.6 L21.2 5.1 L27.3 2.7 L31.5 3.5 L37.7 2.0 L44.3 3.6 L47.3 5.2 L54.5 4.4 L58.4 6.8 L63.5 4.6 L67.0 6.4 L73.7 8.0 L81.0 8.2 L89.9 7.6 L96.2 9.3 L102.9 9.5 L109.4 9.5 L112.6 8.1 L117.4 5.9 L121.8 3.8 L126.4 4.5 L131.6 3.9 L135.9 2.6 L144.5 3.4 L151.2 1.7 L158.5 0.6 L163.8 3.1 L170.7 3.4 L177.8 5.2 L185.4 3.8 L188.6 2.9 L193.2 1.4 L201.9 3.3 L206.8 4.1 L212.1 6.3 L217.9 5.1 L222.4 5.4 L226.9 5.8 L234.0 5.3 L240.0 4.9 L240 12 Z'/%3E%3C/svg%3E");
+
+  /* ---------------------------------------------------------------
+     7. AVATAR — adapte-le à ton look !
+     --------------------------------------------------------------- */
+  --avatar-bg: var(--color-periwinkle);
   --avatar-skin: #f0c7a8;          /* TODO: ta couleur de peau */
   --avatar-skin-shade: #dfa784;
   --avatar-hair: #3a2a22;          /* TODO: ta couleur de cheveux */
@@ -169,29 +194,28 @@
   --avatar-eyes: #1b1a19;
   --avatar-mouth: #7a3b2e;
   --avatar-blush: #f2a39a;
-  --avatar-prop: var(--color-ink);   /* casque, stylo… */
-  --avatar-prop-accent: var(--color-cobalt);
+  --avatar-prop: var(--color-ink);
+  --avatar-prop-accent: var(--color-azure);
 
   /* ---------------------------------------------------------------
-     7. ANIMATIONS
+     8. ANIMATIONS
      --------------------------------------------------------------- */
-  --duration-fast: 150ms;
-  --duration-base: 280ms;
-  --duration-slow: 700ms;
-  --duration-flip: 800ms;
-  --delay-notification: 500ms;   /* avant l'apparition de la notif */
-  --delay-avatar: 1400ms;        /* avant le 1er message de l'avatar */
-  --duration-typing: 1100ms;     /* « Alex est en train d'écrire… » */
+  --duration-fast: 160ms;
+  --duration-base: 300ms;
+  --duration-slow: 800ms;
+  --duration-reveal: 1000ms;
+  --delay-avatar: 1600ms;          /* avant que l'avatar du hero parle */
+  --duration-typing: 1000ms;       /* « Alex est en train d'écrire… » */
+  --stagger: 70ms;                 /* décalage entre éléments qui apparaissent */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
-  /* Couches (z-index) */
-  --z-thread: 1;
+  --z-paper: 0;
+  --z-content: 1;
   --z-avatar: 90;
   --z-nav: 100;
   --z-dropdown: 110;
-  --z-modal: 200;
 }
 
 /* Animations réduites si l'utilisateur le demande dans son système */
@@ -200,9 +224,9 @@
     --duration-fast: 1ms;
     --duration-base: 1ms;
     --duration-slow: 1ms;
-    --duration-flip: 1ms;
-    --delay-notification: 0ms;
+    --duration-reveal: 1ms;
     --delay-avatar: 0ms;
     --duration-typing: 0ms;
+    --stagger: 0ms;
   }
 }

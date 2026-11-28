@@ -1,21 +1,30 @@
 /* =====================================================================
-   AVATAR CHAT — ton avatar réagit à l'avancée du visiteur
+   AVATAR — il accompagne le visiteur
    ---------------------------------------------------------------------
-   Quand une nouvelle étape commence (événement « pipeline:stage ») :
-   1. l'avatar change d'accessoire (data-pose),
-   2. la bulle affiche « … » (il écrit),
-   3. puis le message de l'étape apparaît.
-   Il réagit aussi à certaines actions (événement « avatar:say »).
-   Le visiteur peut fermer la bulle (×) ou la rouvrir en cliquant
-   sur l'avatar. La bulle se replie toute seule après quelques secondes.
+   1. Dans le hero : sa bulle « Ah, un visiteur ! » apparaît après
+      un court délai (--delay-avatar dans tokens.css).
+   2. Quand on quitte le hero, il apparaît en bas à droite.
+   3. À chaque section (événement « section:change »), il change
+      d'accessoire, « écrit » (…) puis envoie son message.
+      Il réagit aussi à certaines actions (« avatar:say »).
+   Le visiteur peut fermer la bulle (×) ou cliquer sur l'avatar.
+   La bulle se replie toute seule après quelques secondes. Sur mobile,
+   elle ne s'ouvre pas d'elle-même : une pastille signale le message.
    ===================================================================== */
 import { cssDuration } from '../utils.js';
 
-// La bulle se replie toute seule pour ne pas cacher le contenu
-const AUTO_HIDE_MOBILE_MS = 4000;
-const AUTO_HIDE_DESKTOP_MS = 7000;
+const AUTO_HIDE_MS = 6000;
+
+/** La bulle de l'avatar du hero. */
+function initHeroAvatar() {
+  const hero = document.querySelector('[data-hero-avatar]');
+  if (!hero) return;
+  setTimeout(() => hero.classList.add('is-talking'), cssDuration('--delay-avatar'));
+}
 
 export function initAvatarChat(content) {
+  initHeroAvatar();
+
   const root = document.querySelector('[data-avatar-chat]');
   if (!root) return;
 
@@ -26,10 +35,9 @@ export function initAvatarChat(content) {
   const close = root.querySelector('[data-avatar-close]');
   const isMobile = () => window.matchMedia('(max-width: 639px)').matches;
 
-  let userClosed = false; // le visiteur a fermé la bulle lui-même
+  let userClosed = false;
   let typingTimer;
   let hideTimer;
-  let lastIndex = -1;
 
   function setOpen(open) {
     root.classList.toggle('is-open', open);
@@ -38,12 +46,7 @@ export function initAvatarChat(content) {
     if (open) root.classList.remove('has-unread');
   }
 
-  /**
-   * L'avatar « écrit » puis envoie le message.
-   * important = true : la bulle s'ouvre même sur mobile
-   * (bonjour, simulateur, signature). Sinon, sur mobile, l'avatar
-   * change juste d'accessoire et affiche une pastille « nouveau message ».
-   */
+  /** L'avatar « écrit » puis envoie le message. */
   function say(text, pose, important = false) {
     clearTimeout(typingTimer);
     clearTimeout(hideTimer);
@@ -51,9 +54,13 @@ export function initAvatarChat(content) {
     root.classList.add('is-reacting');
     setTimeout(() => root.classList.remove('is-reacting'), 700);
 
+    if (!root.classList.contains('is-visible')) {
+      msg.textContent = text;
+      return;
+    }
     if (userClosed || (isMobile() && !important)) {
       msg.textContent = text;
-      root.classList.add('has-unread'); // petite pastille « nouveau message »
+      root.classList.add('has-unread');
       return;
     }
 
@@ -62,25 +69,38 @@ export function initAvatarChat(content) {
     typingTimer = setTimeout(() => {
       root.classList.remove('is-typing');
       msg.textContent = text;
-      const delay = isMobile() ? AUTO_HIDE_MOBILE_MS : AUTO_HIDE_DESKTOP_MS;
-      hideTimer = setTimeout(() => setOpen(false), delay);
+      hideTimer = setTimeout(() => setOpen(false), AUTO_HIDE_MS);
     }, cssDuration('--duration-typing'));
   }
 
-  // Nouvelle étape du pipeline
-  document.addEventListener('pipeline:stage', (event) => {
-    const { index, stage } = event.detail;
-    if (index === lastIndex) return;
-    lastIndex = index;
-    if (!root.classList.contains('is-ready')) return; // le 1er message est géré plus bas
-    say(stage.avatar.says, stage.avatar.pose);
+  // Visible seulement quand le hero n'est plus à l'écran
+  const heroSection = document.getElementById('accueil');
+  if (heroSection) {
+    new IntersectionObserver(
+      ([entry]) => {
+        const visible = !entry.isIntersecting;
+        root.classList.toggle('is-visible', visible);
+        if (!visible) setOpen(false);
+      },
+      { threshold: 0.15 },
+    ).observe(heroSection);
+  } else {
+    root.classList.add('is-visible');
+  }
+
+  // Nouvelle section → nouveau message
+  let lastId = '';
+  document.addEventListener('section:change', (event) => {
+    const { id } = event.detail;
+    const line = content.avatar.sections[id];
+    if (!line || id === lastId) return;
+    lastId = id;
+    // laisse le temps à l'avatar d'apparaître
+    setTimeout(() => say(line.says, line.pose), 250);
   });
 
-  // Réactions spéciales (simulateur testé, bon de commande signé…)
-  document.addEventListener('avatar:say', (event) => {
-    if (!root.classList.contains('is-ready')) return;
-    say(event.detail.text, event.detail.pose, true);
-  });
+  // Réactions spéciales (email copié…)
+  document.addEventListener('avatar:say', (event) => say(event.detail.text, event.detail.pose, true));
 
   toggle.addEventListener('click', () => {
     const open = !root.classList.contains('is-open');
@@ -94,12 +114,4 @@ export function initAvatarChat(content) {
     setOpen(false);
     toggle.focus();
   });
-
-  // Apparition : l'avatar arrive, puis dit bonjour
-  setOpen(false);
-  setTimeout(() => {
-    root.classList.add('is-ready');
-    const first = content.pipeline[Math.max(lastIndex, 0)];
-    say(first.avatar.says, first.avatar.pose, true);
-  }, cssDuration('--delay-avatar'));
 }

@@ -3,15 +3,17 @@
    ---------------------------------------------------------------------
    Dessin en SVG (aplats doux, sans contour) dans un rond pastel.
    - Les couleurs (peau, cheveux, tenue…) se règlent dans tokens.css,
-     section « 6. AVATAR ».
-   - Il change d'accessoire selon l'étape du pipeline :
-       headset   → Prospection (casque-micro)
-       clipboard → Qualification (fiche)
-       map       → Découverte (carte du parcours)
-       laptop    → Démo (ordinateur)
-       shield    → Objections (bouclier ✓)
-       pen       → Closing (stylo + contrat)
-       party     → Deal signé 🎉 (utilisé plus tard)
+     section « 7. AVATAR ».
+   - Il change d'accessoire selon la section (content.js → avatar) :
+       headset   → casque-micro (Expertises)
+       clipboard → fiche (En chiffres)
+       map       → carte (Parcours)
+       laptop    → ordinateur (Projets)
+       shield    → bouclier ✓ (FAQ)
+       pen       → stylo + contrat (Contact)
+       cap       → toque de diplômé (Formation)
+       party     → Fête 🎉
+       none      → aucun accessoire
      C'est l'attribut data-pose (mis à jour en JS) qui choisit lequel
      est visible (voir sections.css → « Avatar »).
    ===================================================================== */
@@ -77,6 +79,12 @@ const props = {
       <rect x="95" y="84" width="7" height="28" rx="3" fill="${C.prop}"/>
       <path d="M95 112 h7 l-3.5 7 z" fill="#c9a227"/>
     </g>`,
+
+  cap: `
+    <path d="M30 34 L60 20 L90 34 L60 46 Z" fill="${C.prop}"/>
+    <path d="M44 40 v10 c0 5 32 5 32 0 v-10 l-16 6 z" fill="${C.prop}"/>
+    <path d="M84 37 v14" stroke="var(--color-marigold)" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="84" cy="53" r="3" fill="var(--color-marigold)"/>`,
 
   party: `
     <path d="M24 30 l4 8 M18 46 l8 2 M96 26 l-4 8 M104 44 l-8 2" stroke="var(--color-amber)" stroke-width="3" stroke-linecap="round"/>

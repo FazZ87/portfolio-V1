@@ -1,7 +1,8 @@
-# Portfolio « Pipeline » — Alex
+# Portfolio — Alex
 
-> Le visiteur est un prospect : le site suit un cycle de vente en 6 étapes,
-> de la **prospection** au **closing**.
+> Portfolio de commercial B2B, style « scrapbook papier » : fond crème,
+> papiers déchirés, scotch, titres serif, animations au scroll et un
+> avatar qui accompagne le visiteur.
 
 Site 100 % statique, fait en HTML + CSS + JavaScript « vanilla » (sans framework), avec [Vite](https://vite.dev) comme outil de développement.
 
@@ -36,10 +37,11 @@ Pour récupérer les dernières modifications depuis GitHub : `git pull` puis `n
 |---------------------------------------------------|----------------------------------|
 | un texte, un chiffre, un lien, une FAQ, un projet | `src/content.js`                 |
 | une couleur, une police, une taille, un arrondi   | `styles/tokens.css`              |
-| les couleurs de mon avatar (peau, cheveux, tenue) | `styles/tokens.css` → « 6. AVATAR » |
-| ma photo, le QR code, les visuels des projets     | `public/images/`                 |
+| les couleurs de mon avatar (peau, cheveux, tenue) | `styles/tokens.css` → « 7. AVATAR » |
+| ce que dit l'avatar dans chaque section           | `src/content.js` → « 4. Avatar » |
+| ma photo, les visuels des projets                 | `public/images/`                 |
 | mon CV                                            | `public/cv-alex.pdf`             |
-| afficher ou masquer le format « pipeline »        | `src/content.js` → `settings.pipelineUi` |
+| l'ordre des sections                              | `src/render.js` (ordre des lignes dans `<main>`) |
 
 **Tu n'as jamais besoin de toucher au HTML ni au code JavaScript.**
 
@@ -50,27 +52,12 @@ Pour récupérer les dernières modifications depuis GitHub : `git pull` puis `n
 - Un mot entre `*étoiles*` est mis en valeur (en italique dans les titres).
 - Chaque info inventée est marquée `// TODO`. Dans VS Code : `Ctrl + F` → `TODO`.
 
-### Format « pipeline » ou format classique
-
-Dans `src/content.js`, tout en haut :
-
-```js
-const settings = {
-  pipelineUi: true,   // ← mets false pour le format classique
-};
-```
-
-- `true` : nav avec la **fiche deal** (étape + % de closing) et **fil du deal** qui relie les sections.
-- `false` : nav classique (Profil, Parcours, Projets, FAQ, Contact) et petits titres simples.
-
-Le reste (avatar, faux CRM du hero, simulateur, bon de commande…) fonctionne dans les deux cas.
-
 ### Changer ma photo
 
-1. Mets ta photo (carrée, environ 480 × 480 px, en `.jpg` ou `.webp`) dans `public/images/`, par exemple `photo-alex.jpg`.
+1. Mets ta photo (format portrait, environ 600 × 700 px, en `.jpg` ou `.webp`) dans `public/images/`, par exemple `photo-alex.jpg`.
 2. Dans `src/content.js`, remplace `photo: 'images/photo-alex.svg'` par `photo: 'images/photo-alex.jpg'`.
 
-Même principe pour les visuels des projets (`image:` dans la section 9) et le QR code (`qr:` dans la section 6).
+Même principe pour les visuels des projets (`image:` dans la section 9).
 
 ---
 
@@ -78,17 +65,26 @@ Même principe pour les visuels des projets (`image:` dans la section 9) et le Q
 
 Tout le look du site est piloté par ce seul fichier :
 
-1. **Palette** : les couleurs brutes (`--color-...`).
+1. **Palette** : crème `#fff3e7`, encre `#030302`, menthe, jaune, pervenche, ciel…
 2. **Rôles** : à quoi sert chaque couleur (`--bg-page`, `--text-strong`, `--btn-primary-bg`…). C'est ici qu'il vaut mieux modifier.
-3. **Typographie** : polices et tailles.
+3. **Typographie** : Source Serif 4 pour les titres, Inter pour le texte, et les tailles.
 4. **Espacements & mise en page**.
-5. **Formes** : arrondis, ombres, grain « papier » (`--texture-grain: none;` pour l'enlever).
-6. **Avatar** : couleurs de peau, cheveux, tenue.
-7. **Animations** : durées et délais.
+5. **Formes & ombres** : arrondis, ombres douces en plusieurs couches.
+6. **Textures papier** : grain (`--texture-grain: none;` pour l'enlever), papier ligné, quadrillé, à points, bords déchirés.
+7. **Avatar** : couleurs de peau, cheveux, tenue.
+8. **Animations** : durées, délais, décalage entre les apparitions.
 
-Exemple : pour un fond de hero vert pâle, change `--bg-hero: var(--color-sky);` en `--bg-hero: var(--color-mint);`.
+Exemple : pour un ciel plus jaune dans le hero, change `--bg-hero`.
 
-> Les animations sont automatiquement réduites pour les personnes qui l'ont demandé dans leur système (`prefers-reduced-motion`).
+### Les éléments « papier » (pour aller plus loin)
+
+- `.torn` : déchire les bords d'un élément (variantes `.torn--x`, `.torn--top`, `.torn--b`).
+- `.paper paper--mint paper--grid` : un morceau de papier décoratif (couleurs : `mint`, `marigold`, `periwinkle`, `sky`, `white`, `canvas` ; motifs : `lines`, `grid`, `dots`).
+- `.tape` : un bout de scotch.
+- `data-reveal` sur n'importe quel élément : il apparaît au scroll (variantes `paper`, `left`, `right`, `scale`, `fade`).
+- `data-parallax="0.15"` : l'élément bouge un peu pendant le scroll (effet de profondeur).
+
+> Toutes les animations sont automatiquement réduites pour les personnes qui l'ont demandé dans leur système (`prefers-reduced-motion`).
 
 ---
 
@@ -158,10 +154,11 @@ Une fois en ligne, ouvre ton site dans **Chrome** → clic droit → **Inspecter
 ├── src/
 │   ├── content.js          ← TOUT le contenu éditable
 │   ├── main.js             ← point d'entrée : styles + interactions
-│   ├── render.js           ← assemble les sections
+│   ├── render.js           ← assemble les sections (et leur ordre)
 │   ├── components/         ← une fonction de rendu par section
-│   └── interactions/       ← fiche deal, fil du deal, avatar, KPI,
-│                              modales, mail annoté, simulateur, signature
+│   └── interactions/       ← nav, apparitions, parallaxe, trait du
+│                              parcours, compteurs, mot qui tourne,
+│                              fenêtres projets, copie de l'email, avatar
 ├── styles/
 │   ├── tokens.css          ← TOUT le design
 │   ├── base.css            ← règles générales (textes, boutons…)
@@ -177,40 +174,30 @@ La page est **générée au moment du build** à partir de `content.js` : le tex
 
 ### Identité et liens
 - [ ] Nom de famille (`person.lastName`)
-- [ ] Photo (`public/images/`, puis `person.photo`)
+- [ ] Photo (`public/images/`, puis `person.photo`) : elle apparaît dans la nav et le polaroid
 - [ ] Lien Calendly (`links.calendly`)
 - [ ] Email pro (`links.email`)
-- [ ] Téléphone, ou `''` pour le masquer (`links.phone`)
-- [ ] LinkedIn : lien + texte affiché (`links.linkedin`, `links.linkedinLabel`)
+- [ ] LinkedIn (`links.linkedin`)
 - [ ] CV : remplace `public/cv-alex.pdf` (garde le même nom)
-- [ ] QR code vers ton LinkedIn (`public/images/`, puis `hero.card.qr`)
 
-### Chiffres (tous inventés pour l'instant)
-- [ ] Hero : appels, démos, deals (`hero.proofs`)
-- [ ] Dashboard : 4 KPI + tendances (`decouverte.dashboard.kpis`)
-- [ ] Graphique : démos par semaine (`decouverte.dashboard.chart.values`)
-- [ ] Timeline : chiffres LIJE et K-Way (`decouverte.timeline[].metrics`)
-- [ ] Projets : résultats et outils (`demo.projects[].details`)
-- [ ] FAQ : chiffres de la 1re réponse (`objections.items`)
+### Textes et chiffres (inventés pour l'instant)
+- [ ] Disponibilité (hero, post-it « Disponible », FAQ)
+- [ ] Langues (post-it « Langues »)
+- [ ] Légende du polaroid (`about.photoCaption`)
+- [ ] Chiffres du parcours (`parcours.items[].results`)
+- [ ] Les 4 chiffres clés (`chiffres.stats`)
+- [ ] Tes vrais outils (`chiffres.tools`)
+- [ ] Détails et résultats des 3 projets (`projets.items[].details`)
+- [ ] Réponses de la FAQ (résultats, dispo, loisirs)
 
-### Infos perso
-- [ ] Disponibilité (hero, fiche lead, FAQ, bon de commande)
-- [ ] Langues et niveau (`qualification.record.fields`)
-- [ ] Texte « Qui je suis » (`qualification.about`)
-
-### Projets et exemples
-- [ ] Bénéfice réel d'i-Topo (contexte du projet, simulateur, mail)
-- [ ] Mail de prospection : un vrai mail anonymisé (`demo.mail`)
-- [ ] Exemple de message IA (`demo.ai.example`)
+### Visuels
 - [ ] Visuels des 3 projets (`public/images/projet-*.svg`)
-- [ ] Détails de Fonds de Commerce et du CARR (actions, résultats)
+- [ ] Image de partage LinkedIn (`public/images/og-image.png`, 1200 × 630)
 
 ### Avatar
-- [ ] Couleurs peau / cheveux / tenue (`styles/tokens.css` → « 6. AVATAR »)
-- [ ] Ses messages, étape par étape (`pipeline[].avatar.says`)
+- [ ] Couleurs peau / cheveux / tenue (`styles/tokens.css` → « 7. AVATAR »)
+- [ ] Ses messages (`avatar.sections` et `hero.bubble`)
 
 ### Mise en ligne
 - [ ] Adresse du site (`site.url`), après le déploiement
-- [ ] Image de partage LinkedIn (`public/images/og-image.png`, 1200 × 630)
 - [ ] Mentions légales : adresse et hébergeur (`legal.sections`)
-- [ ] Choisir `pipelineUi: true` ou `false`

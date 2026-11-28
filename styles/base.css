@@ -1,6 +1,8 @@
 /* =====================================================================
-   BASE.CSS — règles générales : remise à zéro, textes, boutons,
-   pastilles, accessibilité. Les valeurs viennent de tokens.css.
+   BASE.CSS — règles générales et « briques » réutilisables :
+   remise à zéro, textes, boutons, pastilles, éléments papier
+   (papier déchiré, scotch, polaroid), animations au scroll,
+   accessibilité. Les valeurs viennent de tokens.css.
    ===================================================================== */
 
 /* ---------- Remise à zéro ---------- */
@@ -18,22 +20,34 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  /* La nav flottante ne doit pas cacher le haut des sections */
-  scroll-padding-top: calc(var(--nav-offset) + var(--nav-height) + var(--space-24));
+  scroll-padding-top: calc(var(--nav-offset) + var(--nav-height) + var(--spacing-24));
 }
 
 body {
+  position: relative;
   min-height: 100vh;
+  overflow-x: clip;
   background: var(--bg-page);
   color: var(--text-body);
   font-family: var(--font-sans);
   font-size: var(--text-body-size);
   font-weight: var(--font-weight-regular);
-  line-height: var(--leading-prose);
-  letter-spacing: var(--tracking-ui);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+}
+
+/* Grain papier sur toute la page */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-image: var(--texture-grain);
+  opacity: 0.05;
+  pointer-events: none;
 }
 
 img,
@@ -44,19 +58,17 @@ svg {
 }
 
 button,
-input,
-textarea,
-select {
+input {
   font: inherit;
   color: inherit;
   letter-spacing: inherit;
 }
 
 button {
-  cursor: pointer;
-  background: none;
-  border: 0;
   padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 /* :where() = priorité nulle, pour que les styles des sections gagnent */
@@ -65,16 +77,27 @@ button {
   padding: 0;
 }
 
-/* ---------- Titres (serif) ---------- */
+/* Un élément avec l'attribut hidden reste toujours caché */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Titres (serif littéraire) ---------- */
 h1,
 h2,
 h3 {
   color: var(--text-strong);
   font-family: var(--font-serif);
   font-weight: var(--font-weight-regular);
+  font-optical-sizing: auto;
   line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-display);
+  letter-spacing: var(--tracking-heading);
   text-wrap: balance;
+}
+
+h4 {
+  color: var(--text-strong);
+  font-weight: var(--font-weight-semibold);
 }
 
 /* Mot en *étoiles* dans content.js */
@@ -86,7 +109,6 @@ h3 {
 h1 .hl,
 h2 .hl,
 h3 .hl {
-  color: inherit;
   font-style: italic;
   font-weight: var(--font-weight-regular);
 }
@@ -100,18 +122,17 @@ strong {
   font-weight: var(--font-weight-semibold);
 }
 
-/* ---------- Liens ---------- */
 a {
-  color: var(--text-accent);
+  color: var(--text-link);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  border-radius: 4px;
 }
 
 /* ---------- Focus visible (navigation au clavier) ---------- */
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
+  border-radius: 6px;
 }
 
 [tabindex='-1']:focus {
@@ -121,26 +142,25 @@ a {
 /* ---------- Conteneur centré ---------- */
 .container {
   width: 100%;
-  max-width: calc(var(--page-max-width) + 2 * var(--page-gutter));
+  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
   margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
 
-/* ---------- Boutons en pilule ---------- */
+/* ---------- Boutons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-8);
+  gap: var(--spacing-8);
   min-height: 48px;
-  padding: 0 var(--space-24);
+  padding: 0 var(--spacing-24);
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-sans);
-  font-size: var(--text-ui);
-  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-button);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
   line-height: 1;
-  letter-spacing: var(--tracking-ui);
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   transition:
@@ -150,38 +170,51 @@ a {
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn:active {
-  transform: translateY(1px) scale(0.98);
+  transform: translateY(0) scale(0.98);
 }
 
+/* Bouton plein noir en pilule (action principale) */
 .btn--primary {
+  border-radius: var(--radius-pill);
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, var(--shadow-md);
 }
 
 .btn--primary:hover {
-  background: #2a2926;
+  box-shadow: var(--shadow-md);
 }
 
-.btn--secondary {
-  background: var(--btn-secondary-bg);
-  color: var(--btn-secondary-text);
+/* Bouton « fantôme » : fond transparent, bordure fine */
+.btn--ghost {
   border-color: var(--border-default);
-  box-shadow: var(--shadow-sm);
+  background: rgb(255 255 255 / 0.4);
+  color: var(--text-strong);
 }
 
-.btn--secondary:hover {
+.btn--ghost:hover {
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md-2);
+}
+
+/* Bouton blanc qui flotte */
+.btn--light {
+  background: var(--bg-surface);
+  color: var(--text-strong);
+  box-shadow: var(--shadow-subtle);
+}
+
+.btn--light:hover {
   box-shadow: var(--shadow-md);
 }
 
 .btn--small {
   min-height: 40px;
-  padding: 0 var(--space-16);
-  font-size: var(--text-small);
+  padding: 0 var(--spacing-16);
+  font-size: var(--text-body-sm);
 }
 
 .btn__icon {
@@ -195,52 +228,284 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px var(--space-12);
+  padding: 6px 12px;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   color: var(--text-soft);
-  font-size: var(--text-small);
+  font-size: var(--text-body-sm);
   font-weight: var(--font-weight-medium);
-  line-height: var(--leading-tight);
+  line-height: 1.2;
   white-space: nowrap;
 }
 
-/* Petit point coloré « en ligne / actif » */
-.dot {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-green-bright);
-  box-shadow: 0 0 0 3px var(--color-green-soft);
+/* Petit label au-dessus d'un titre */
+.eyebrow {
+  color: var(--text-soft);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-/* ---------- Grain papier sur les blocs pastel ---------- */
-.grain {
-  position: relative;
-  isolation: isolate;
+/* =====================================================================
+   ÉLÉMENTS PAPIER
+   ===================================================================== */
+
+/* ---------- Bords déchirés (masque CSS) ----------
+   .torn        → déchiré des 4 côtés
+   .torn--x     → déchiré en haut et en bas seulement
+   .torn--top   → déchiré en haut seulement
+   .torn--b     → 2e motif de déchirure (pour varier)            */
+.torn {
+  --e-top: var(--edge-a-top);
+  --e-bottom: var(--edge-a-bottom);
+  --e-left: var(--edge-a-left);
+  --e-right: var(--edge-a-right);
+  -webkit-mask:
+    var(--e-top) top left / 240px var(--edge-size) repeat-x,
+    var(--e-bottom) bottom left / 240px var(--edge-size) repeat-x,
+    var(--e-left) top left / var(--edge-size) 240px repeat-y,
+    var(--e-right) top right / var(--edge-size) 240px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--edge-size) + 2px) calc(100% - 2 * var(--edge-size) + 2px) no-repeat;
+  mask:
+    var(--e-top) top left / 240px var(--edge-size) repeat-x,
+    var(--e-bottom) bottom left / 240px var(--edge-size) repeat-x,
+    var(--e-left) top left / var(--edge-size) 240px repeat-y,
+    var(--e-right) top right / var(--edge-size) 240px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--edge-size) + 2px) calc(100% - 2 * var(--edge-size) + 2px) no-repeat;
 }
 
-.grain::after {
-  content: '';
+.torn--b {
+  --e-top: var(--edge-b-top);
+  --e-bottom: var(--edge-b-bottom);
+  --e-left: var(--edge-b-left);
+  --e-right: var(--edge-b-right);
+}
+
+.torn--x {
+  -webkit-mask:
+    var(--e-top) top left / 240px var(--edge-size) repeat-x,
+    var(--e-bottom) bottom left / 240px var(--edge-size) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--edge-size) + 2px) no-repeat;
+  mask:
+    var(--e-top) top left / 240px var(--edge-size) repeat-x,
+    var(--e-bottom) bottom left / 240px var(--edge-size) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--edge-size) + 2px) no-repeat;
+}
+
+.torn--top {
+  -webkit-mask:
+    var(--e-top) top left / 240px var(--edge-size) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--edge-size) + 1px) no-repeat;
+  mask:
+    var(--e-top) top left / 240px var(--edge-size) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--edge-size) + 1px) no-repeat;
+}
+
+/* ---------- Morceau de papier décoratif ----------
+   <div class="paper paper--mint"><div class="paper__sheet torn"></div></div>
+   L'ombre suit la forme déchirée grâce à drop-shadow.           */
+.paper {
+  --paper-color: var(--color-white);
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background-image: var(--texture-grain);
-  opacity: var(--texture-opacity);
-  mix-blend-mode: multiply;
+  z-index: var(--z-paper);
+  filter: var(--shadow-paper);
   pointer-events: none;
 }
 
-/* ---------- Accessibilité ---------- */
-/* Un élément avec l'attribut hidden reste toujours caché */
-[hidden] {
-  display: none !important;
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: #fffaf2;
+  --e-top: var(--edge-b-top);
+  --e-bottom: var(--edge-b-bottom);
+  --e-left: var(--edge-b-left);
+  --e-right: var(--edge-b-right);
+  -webkit-mask:
+    var(--e-top) top left / 240px var(--edge-size) repeat-x,
+    var(--e-bottom) bottom left / 240px var(--edge-size) repeat-x,
+    var(--e-left) top left / var(--edge-size) 240px repeat-y,
+    var(--e-right) top right / var(--edge-size) 240px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--edge-size) + 2px) calc(100% - 2 * var(--edge-size) + 2px) no-repeat;
+  mask:
+    var(--e-top) top left / 240px var(--edge-size) repeat-x,
+    var(--e-bottom) bottom left / 240px var(--edge-size) repeat-x,
+    var(--e-left) top left / var(--edge-size) 240px repeat-y,
+    var(--e-right) top right / var(--edge-size) 240px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--edge-size) + 2px) calc(100% - 2 * var(--edge-size) + 2px) no-repeat;
 }
 
+/* pas de liseré sur le papier blanc / crème, ni sur la déchirure du hero */
+.paper--white::before,
+.paper--canvas::before {
+  display: none;
+}
+
+.paper__sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--paper-color);
+}
+
+/* grain sur chaque morceau */
+.paper__sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--texture-grain);
+  opacity: var(--texture-grain-opacity);
+  mix-blend-mode: multiply;
+}
+
+.paper--mint {
+  --paper-color: var(--color-mint);
+}
+
+.paper--marigold {
+  --paper-color: var(--color-marigold);
+}
+
+.paper--periwinkle {
+  --paper-color: var(--color-periwinkle);
+}
+
+.paper--sky {
+  --paper-color: var(--color-sky);
+}
+
+.paper--canvas {
+  --paper-color: var(--color-canvas);
+}
+
+.paper--white {
+  --paper-color: var(--color-white);
+}
+
+.paper--lines .paper__sheet {
+  background: var(--texture-lines), var(--paper-color);
+}
+
+.paper--grid .paper__sheet {
+  background: var(--texture-grid), var(--paper-color);
+}
+
+.paper--dots .paper__sheet {
+  background: var(--texture-dots), var(--paper-color);
+}
+
+/* ---------- Bout de scotch (washi tape) ---------- */
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 110px;
+  height: 30px;
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.28) 0 6px, transparent 6px 12px),
+    rgb(253 233 155 / 0.78);
+  -webkit-mask:
+    var(--edge-b-left) left / 7px 30px repeat-y,
+    var(--edge-b-right) right / 7px 30px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 12px) 100% no-repeat;
+  mask:
+    var(--edge-b-left) left / 7px 30px repeat-y,
+    var(--edge-b-right) right / 7px 30px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 12px) 100% no-repeat;
+  pointer-events: none;
+}
+
+.tape--mint {
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.28) 0 6px, transparent 6px 12px),
+    rgb(155 216 169 / 0.8);
+}
+
+.tape--periwinkle {
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.3) 0 6px, transparent 6px 12px),
+    rgb(184 202 245 / 0.85);
+}
+
+/* ---------- Carte blanche qui flotte (ombre profonde du design) ---------- */
+.card {
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xl);
+}
+
+/* =====================================================================
+   ANIMATIONS AU SCROLL
+   ---------------------------------------------------------------------
+   Ajoute data-reveal à un élément : il apparaît quand il entre à
+   l'écran (interactions/reveal.js). Variantes :
+     data-reveal          → monte en fondu
+     data-reveal="paper"  → se pose comme un papier (léger tour)
+     data-reveal="left" / "right" / "scale" / "fade"
+   --i (0, 1, 2…) décale l'apparition des éléments voisins.
+   Sans JavaScript, tout reste visible.
+   ===================================================================== */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.js [data-reveal='paper'] {
+  transform: translateY(48px) rotate(var(--from-rotate, -5deg)) scale(0.94);
+  transition-timing-function: var(--ease-out), var(--ease-spring);
+}
+
+.js [data-reveal='left'] {
+  transform: translateX(-48px);
+}
+
+.js [data-reveal='right'] {
+  transform: translateX(48px);
+}
+
+.js [data-reveal='scale'] {
+  transform: scale(0.88);
+}
+
+.js [data-reveal='fade'] {
+  transform: none;
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Titres mot par mot : chaque mot monte depuis sous la ligne */
+.split__word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  padding: 0 0.04em 0.1em;
+  margin: 0 -0.04em -0.1em;
+  vertical-align: top;
+}
+
+.split__inner {
+  display: inline-block;
+}
+
+.js .split .split__inner {
+  transform: translateY(105%);
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(var(--w, 0) * 55ms);
+}
+
+.js .split.is-visible .split__inner {
+  transform: none;
+}
+
+/* ---------- Accessibilité ---------- */
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -255,10 +520,10 @@ a {
 
 .skip-link {
   position: fixed;
-  top: var(--space-8);
-  left: var(--space-8);
+  top: var(--spacing-8);
+  left: var(--spacing-8);
   z-index: calc(var(--z-nav) + 10);
-  padding: var(--space-12) var(--space-16);
+  padding: var(--spacing-12) var(--spacing-16);
   border-radius: var(--radius-pill);
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
@@ -266,21 +531,6 @@ a {
 }
 
 .skip-link:focus {
-  transform: none;
-}
-
-/* ---------- Apparitions douces au scroll ---------- */
-/* Seulement si le JS tourne (sinon tout reste visible) */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity var(--duration-slow) var(--ease-out),
-    transform var(--duration-slow) var(--ease-out);
-}
-
-.js .reveal.is-visible {
-  opacity: 1;
   transform: none;
 }
 
@@ -296,9 +546,11 @@ a {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
   }
 
-  .js .reveal {
+  .js [data-reveal],
+  .js .split .split__inner {
     transform: none;
   }
 }

@@ -48,3 +48,36 @@ export function cssDuration(name) {
   if (raw.endsWith('s')) return parseFloat(raw) * 1000;
   return 0;
 }
+
+/**
+ * Prépare un titre pour l'animation « mot par mot » :
+ * chaque mot est enveloppé dans 2 <span> (voir .split dans base.css).
+ * Les *mots entre étoiles* restent en italique, et la ponctuation
+ * reste collée au mot qui la précède.
+ */
+export function splitTitle(text = '') {
+  // 1. Découpe en morceaux { html, glued } (glued = collé au mot d'avant)
+  const words = [];
+  text
+    .split(/(\*[^*]+\*)/)
+    .filter(Boolean)
+    .forEach((segment) => {
+      const isHl = segment.startsWith('*') && segment.endsWith('*');
+      const clean = escapeHtml(isHl ? segment.slice(1, -1) : segment);
+      clean.split(' ').forEach((word, i) => {
+        if (!word) return;
+        const glued = i === 0 && words.length > 0 && !/^ /.test(clean) && !isHl && !/ $/.test(words.at(-1).raw);
+        words.push({ html: isHl ? `<span class="hl">${word}</span>` : word, glued, raw: clean });
+      });
+    });
+
+  // 2. Recolle la ponctuation, puis enveloppe chaque mot
+  const merged = [];
+  words.forEach((w) => {
+    if (w.glued && merged.length) merged[merged.length - 1] += w.html;
+    else merged.push(w.html);
+  });
+  return merged
+    .map((html, i) => `<span class="split__word"><span class="split__inner" style="--w: ${i}">${html}</span></span>`)
+    .join(' ');
+}

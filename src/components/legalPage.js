@@ -15,5 +15,5 @@ export function renderLegalPage(content) {
       <h1 class="legal__title">${escapeHtml(legal.title)}</h1>
       ${sections}
     </main>
-    ${renderFooter(content)}`;
+    ${renderFooter(content, { homeHref: "./" })}`;
 }

@@ -1,33 +1,18 @@
 /* =====================================================================
-   SECTION — gabarit commun à toutes les sections (sauf le hero)
-   ---------------------------------------------------------------------
-   jalon (ou petit titre) + titre + intro + contenu propre à la section
+   SECTION — gabarit commun : titre centré (animé mot par mot),
+   phrase d'intro, puis le contenu propre à la section.
    ===================================================================== */
-import { richText } from '../utils.js';
-import { renderStageMarker } from './stageMarker.js';
+import { richText, splitTitle } from '../utils.js';
 
-/**
- * @param {object} stage    l'étape (content.pipeline[i])
- * @param {number} index    sa position (0 à 5)
- * @param {object} content  tout content.js
- * @param {object} opts     { title, intro, body, className }
- */
-export function renderSection(stage, index, content, { title, intro, body, className = '' }) {
+export function renderSection({ id, title, intro = '', body, className = '' }) {
   return `
-  <section class="section ${className}" id="${stage.id}" data-stage-section tabindex="-1"
-    aria-labelledby="${stage.id}-title">
-    ${renderStageMarker(stage, index, content)}
-    <div class="section__body">
-      <header class="section__header reveal">
-        <h2 class="section__title" id="${stage.id}-title">${richText(title)}</h2>
-        ${intro ? `<p class="section__intro">${richText(intro)}</p>` : ''}
+  <section class="section ${className}" id="${id}" data-section tabindex="-1" aria-labelledby="${id}-title">
+    <div class="container">
+      <header class="section__header">
+        <h2 class="section__title split" id="${id}-title" data-split>${splitTitle(title)}</h2>
+        ${intro ? `<p class="section__intro" data-reveal style="--i: 3">${richText(intro)}</p>` : ''}
       </header>
       ${body}
     </div>
   </section>`;
-}
-
-/** Sous-titre (h3) utilisé à l'intérieur des sections. */
-export function subTitle(text, id = '') {
-  return `<h3 class="subsection__title reveal"${id ? ` id="${id}"` : ''}>${richText(text)}</h3>`;
 }
