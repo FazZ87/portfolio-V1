@@ -19,6 +19,7 @@
      3. Navigation              9. Projets
      4. Avatar                 10. Expertises
      5. Accueil (hero)         11. FAQ
+        + animation d'ouverture
      6. À propos               12. Contact, footer, mentions légales
    ===================================================================== */
 
@@ -112,6 +113,23 @@ const hero = {
   ctaPrimary: 'Me contacter',
   ctaSecondary: 'Télécharger mon CV',
   availability: 'Disponible dès septembre 2027', // TODO
+};
+
+/* ---------------------------------------------------------------------
+   5 bis. ANIMATION D'OUVERTURE
+   ---------------------------------------------------------------------
+   Une feuille de papier avec ton nom se déchire pour révéler le site.
+   Elle ne joue qu'une fois par visite (pas à chaque rechargement),
+   se passe d'un clic ou d'une touche, et est désactivée si le
+   visiteur a demandé moins d'animations dans son système.
+   Les durées se règlent dans tokens.css (« 8. ANIMATIONS »).
+   --------------------------------------------------------------------- */
+const intro = {
+  enabled: true, // false = pas d'animation d'ouverture
+  oncePerSession: true, // false = à chaque chargement de la page
+  kicker: 'Portfolio · 2026',
+  name: `${person.firstName} ${person.lastName}`,
+  caption: 'Commercial B2B · Limoges',
 };
 
 /* ---------------------------------------------------------------------
@@ -423,6 +441,7 @@ export const content = {
   nav,
   avatar,
   hero,
+  intro,
   about,
   parcours,
   formation,

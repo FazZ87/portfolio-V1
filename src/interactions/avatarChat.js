@@ -11,7 +11,7 @@
    La bulle se replie toute seule après quelques secondes. Sur mobile,
    elle ne s'ouvre pas d'elle-même : une pastille signale le message.
    ===================================================================== */
-import { cssDuration } from '../utils.js';
+import { cssDuration, whenIntroOpen } from '../utils.js';
 
 const AUTO_HIDE_MS = 6000;
 
@@ -19,7 +19,7 @@ const AUTO_HIDE_MS = 6000;
 function initHeroAvatar() {
   const hero = document.querySelector('[data-hero-avatar]');
   if (!hero) return;
-  setTimeout(() => hero.classList.add('is-talking'), cssDuration('--delay-avatar'));
+  whenIntroOpen(() => setTimeout(() => hero.classList.add('is-talking'), cssDuration('--delay-avatar')));
 }
 
 export function initAvatarChat(content) {

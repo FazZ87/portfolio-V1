@@ -25,8 +25,24 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Indique au CSS que le JavaScript est actif (pour les animations) -->
-    <script>document.documentElement.classList.add('js')</script>
+    <!--
+      Indique au CSS que le JavaScript est actif (pour les animations).
+      Saute l'animation d'ouverture si elle est désactivée, déjà vue
+      pendant cette visite, ou si le visiteur préfère moins d'animations.
+    -->
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        try {
+          var enabled = '{{intro.enabled}}' === 'true';
+          var once = '{{intro.oncePerSession}}' === 'true';
+          var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!enabled || calm || (once && sessionStorage.getItem('intro-seen'))) root.classList.add('intro-skip');
+        } catch (e) {
+          root.classList.add('intro-skip');
+        }
+      })(document.documentElement);
+    </script>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>

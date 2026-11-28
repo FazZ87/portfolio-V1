@@ -81,3 +81,13 @@ export function splitTitle(text = '') {
     .map((html, i) => `<span class="split__word"><span class="split__inner" style="--w: ${i}">${html}</span></span>`)
     .join(' ');
 }
+
+/**
+ * Lance « callback » quand l'accueil est révélé : tout de suite s'il
+ * n'y a pas d'animation d'ouverture, sinon au moment où la feuille
+ * se déchire (événement « intro:open », voir interactions/intro.js).
+ */
+export function whenIntroOpen(callback) {
+  if (document.documentElement.classList.contains('hero-enter')) callback();
+  else document.addEventListener('intro:open', callback, { once: true });
+}

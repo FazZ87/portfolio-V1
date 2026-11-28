@@ -42,6 +42,8 @@ Pour récupérer les dernières modifications depuis GitHub : `git pull` puis `n
 | ma photo, les visuels des projets                 | `public/images/`                 |
 | mon CV                                            | `public/cv-alex.pdf`             |
 | l'ordre des sections                              | `src/render.js` (ordre des lignes dans `<main>`) |
+| l'animation d'ouverture (textes, activer / couper) | `src/content.js` → « 5 bis » |
+| la durée de l'animation d'ouverture               | `styles/tokens.css` → `--intro-tear-at`, `--intro-tear-duration` |
 
 **Tu n'as jamais besoin de toucher au HTML ni au code JavaScript.**
 
@@ -51,6 +53,17 @@ Pour récupérer les dernières modifications depuis GitHub : `git pull` puis `n
 - Garde les guillemets autour des textes. Si un texte contient une apostrophe `'`, entoure-le de guillemets doubles : `"c'est moi"`.
 - Un mot entre `*étoiles*` est mis en valeur (en italique dans les titres).
 - Chaque info inventée est marquée `// TODO`. Dans VS Code : `Ctrl + F` → `TODO`.
+
+### L'animation d'ouverture
+
+À l'arrivée sur le site, une feuille de papier avec ton nom se déchire en deux pour révéler l'accueil.
+
+- Elle ne joue qu'**une fois par visite** : si on recharge la page, elle ne revient pas (`oncePerSession: false` pour la voir à chaque fois, pratique pour la tester).
+- Un clic, une touche ou un coup de molette la passe.
+- Elle est désactivée automatiquement pour les personnes qui préfèrent moins d'animations.
+- `enabled: false` dans `content.js` la supprime complètement.
+
+> Pour la revoir pendant tes tests : ouvre le site dans un nouvel onglet (ou une fenêtre de navigation privée).
 
 ### Changer ma photo
 
@@ -156,9 +169,10 @@ Une fois en ligne, ouvre ton site dans **Chrome** → clic droit → **Inspecter
 │   ├── main.js             ← point d'entrée : styles + interactions
 │   ├── render.js           ← assemble les sections (et leur ordre)
 │   ├── components/         ← une fonction de rendu par section
-│   └── interactions/       ← nav, apparitions, parallaxe, trait du
-│                              parcours, compteurs, mot qui tourne,
-│                              fenêtres projets, copie de l'email, avatar
+│   └── interactions/       ← animation d'ouverture, nav, apparitions,
+│                              parallaxe, trait du parcours, compteurs,
+│                              mot qui tourne, fenêtres projets,
+│                              copie de l'email, avatar
 ├── styles/
 │   ├── tokens.css          ← TOUT le design
 │   ├── base.css            ← règles générales (textes, boutons…)

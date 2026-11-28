@@ -14,6 +14,8 @@
     11. Footer
     12. Avatar (dessin + bulle)
     13. Page mentions légales
+    14. Animation d'ouverture (la feuille qui se déchire)
+    15. Entrée en scène de l'accueil
    ===================================================================== */
 
 /* Petit point vert « en ligne / disponible » */
@@ -263,7 +265,6 @@
   background: radial-gradient(#fff 1.4px, transparent 1.9px) 0 0 / 6px 6px;
   -webkit-mask: radial-gradient(closest-side, #000 45%, transparent);
   mask: radial-gradient(closest-side, #000 45%, transparent);
-  opacity: 0.9;
   pointer-events: none;
 }
 
@@ -293,7 +294,6 @@
   right: 22%;
   width: 300px;
   height: 120px;
-  opacity: 0.7;
 }
 
 .hero__content {
@@ -1936,4 +1936,372 @@ html.has-modal {
 .legal__section h2 {
   margin-bottom: var(--spacing-8);
   font-size: var(--text-heading-sm);
+}
+
+/* =====================================================================
+   14. ANIMATION D'OUVERTURE (la feuille qui se déchire)
+   ---------------------------------------------------------------------
+   Durées dans tokens.css : --intro-tear-at, --intro-tear-duration.
+   Sans JavaScript, ou si l'intro est sautée, rien ne s'affiche.
+   ===================================================================== */
+.intro {
+  display: none;
+}
+
+.js .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: block;
+  cursor: pointer;
+  /* sécurité : si le JavaScript plante, l'intro disparaît seule */
+  animation: intro-failsafe 1ms 6s forwards;
+}
+
+.intro-skip .intro {
+  display: none !important;
+}
+
+html.intro-active {
+  overflow: hidden;
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Les 2 moitiés : l'ombre sur .intro__half, la déchirure sur .intro__sheet */
+.intro__half {
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  filter: drop-shadow(0 4px 14px rgb(0 0 0 / 0.14));
+  transition: transform var(--intro-tear-duration) cubic-bezier(0.65, 0, 0.25, 1);
+  animation: intro-shake 320ms ease-in-out calc(var(--intro-tear-at) - 380ms) both;
+}
+
+.intro__half--top {
+  top: -3%;
+  height: 59%;
+  transform-origin: 30% 100%;
+}
+
+.intro__half--bottom {
+  bottom: -3%;
+  height: 54%;
+  transform-origin: 70% 0;
+  animation-direction: reverse;
+}
+
+.intro__sheet {
+  --edge-size: 20px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+
+/* grain du papier */
+.intro__sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--texture-grain);
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.intro__half--top .intro__sheet {
+  --e-bottom: var(--edge-a-bottom);
+  align-items: flex-end;
+  padding-bottom: 8vh;
+  -webkit-mask:
+    var(--e-bottom) bottom left / 360px var(--edge-size) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-size) + 1px) no-repeat;
+  mask:
+    var(--e-bottom) bottom left / 360px var(--edge-size) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-size) + 1px) no-repeat;
+}
+
+.intro__half--bottom .intro__sheet {
+  --e-top: var(--edge-b-top);
+  align-items: flex-start;
+  padding-top: 8vh;
+  -webkit-mask:
+    var(--e-top) top left / 360px var(--edge-size) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--edge-size) + 1px) no-repeat;
+  mask:
+    var(--e-top) top left / 360px var(--edge-size) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--edge-size) + 1px) no-repeat;
+}
+
+/* La déchirure : les morceaux s'envolent */
+.intro.is-tearing .intro__half--top {
+  transform: translateY(-110%) rotate(-6deg);
+}
+
+.intro.is-tearing .intro__half--bottom {
+  transform: translateY(110%) rotate(4deg);
+  transition-delay: 60ms;
+}
+
+@keyframes intro-shake {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  25% {
+    translate: -2px 1px;
+    rotate: -0.4deg;
+  }
+  50% {
+    translate: 2px -1px;
+    rotate: 0.3deg;
+  }
+  75% {
+    translate: -1px 0;
+    rotate: -0.2deg;
+  }
+}
+
+/* Contenu du haut : petit titre + nom */
+.intro__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding-inline: var(--page-gutter);
+  text-align: center;
+}
+
+.intro__kicker {
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: intro-fade-up 600ms var(--ease-out) 150ms both;
+}
+
+.intro__name {
+  position: relative;
+  color: var(--text-strong);
+  font-family: var(--font-serif);
+  font-size: clamp(54px, 9vw, 148px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.intro__name-text {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  padding: 0 0.04em 0.08em;
+}
+
+.intro__letter {
+  display: inline-block;
+  animation: intro-letter 800ms var(--ease-out) calc(220ms + var(--l) * 40ms) both;
+}
+
+.intro__space {
+  display: inline-block;
+  width: 0.25em;
+}
+
+.intro__tape {
+  top: -22px;
+  left: -58px;
+  width: 120px;
+  height: 32px;
+  rotate: -16deg;
+  animation: intro-slap 380ms var(--ease-spring) 950ms both;
+}
+
+/* Contenu du bas : avatar + légende */
+.intro__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.intro__sticker {
+  width: clamp(96px, 10vw, 136px);
+  --avatar-bg: var(--color-periwinkle);
+  animation: intro-sticker 750ms var(--ease-spring) 1000ms both;
+}
+
+.intro__sticker .avatar {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff)
+    drop-shadow(0 -3px 0 #fff) drop-shadow(0 12px 16px rgb(0 0 0 / 0.14));
+}
+
+.intro__caption {
+  color: var(--text-soft);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  animation: intro-fade-up 600ms var(--ease-out) 1150ms both;
+}
+
+/* Petits papiers déco qui tombent sur la feuille */
+.intro__piece {
+  animation: intro-drop 700ms var(--ease-spring) both;
+}
+
+.intro__piece--1 {
+  top: 14%;
+  left: 7%;
+  width: clamp(130px, 16vw, 230px);
+  height: clamp(86px, 10vw, 140px);
+  rotate: -10deg;
+  animation-delay: 350ms;
+}
+
+.intro__piece--2 {
+  top: 22%;
+  right: 8%;
+  width: clamp(100px, 12vw, 170px);
+  height: clamp(70px, 8vw, 110px);
+  rotate: 12deg;
+  animation-delay: 520ms;
+}
+
+.intro__piece--3 {
+  bottom: 18%;
+  left: 12%;
+  width: clamp(120px, 15vw, 210px);
+  height: clamp(80px, 9vw, 130px);
+  rotate: 8deg;
+  animation-delay: 680ms;
+}
+
+@media (max-width: 599px) {
+  .intro__piece--1 {
+    top: 10%;
+    left: -6%;
+  }
+
+  .intro__piece--2 {
+    top: 14%;
+    right: -6%;
+  }
+
+  .intro__piece--3 {
+    bottom: 10%;
+    left: -4%;
+  }
+}
+
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(105%) rotate(8deg);
+  }
+}
+
+@keyframes intro-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes intro-slap {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes intro-sticker {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-30deg);
+  }
+}
+
+@keyframes intro-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(1.15);
+  }
+}
+
+/* =====================================================================
+   15. ENTRÉE EN SCÈNE DE L'ACCUEIL
+   (après l'intro, ou directement au chargement si elle est sautée)
+   ===================================================================== */
+.js .hero__cloud {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition:
+    opacity 1400ms var(--ease-out),
+    transform 1800ms var(--ease-out);
+}
+
+.js .hero__cloud--2 {
+  transform: translateX(60px);
+}
+
+.hero-enter .hero__cloud {
+  opacity: var(--cloud-opacity, 0.9);
+  transform: none;
+}
+
+.hero__cloud--3 {
+  --cloud-opacity: 0.7;
+}
+
+/* Les papiers du collage se posent un à un */
+.js .hero__piece {
+  opacity: 0;
+  transform: translateY(90px) rotate(14deg);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 1000ms var(--ease-spring);
+  transition-delay: calc(250ms + var(--p, 0) * 130ms);
+}
+
+.hero__piece--2 {
+  --p: 1;
+}
+
+.hero__piece--3 {
+  --p: 2;
+}
+
+.hero__piece--4 {
+  --p: 3;
+}
+
+.hero-enter .hero__piece {
+  opacity: 1;
+  transform: none;
+}
+
+/* L'avatar se « colle » avec un petit rebond */
+.js .hero__sticker {
+  opacity: 0;
+  transform: translateY(50px) scale(0.5) rotate(-22deg);
+  transition:
+    opacity 400ms var(--ease-out) 700ms,
+    transform 900ms var(--ease-spring) 700ms;
+}
+
+.hero-enter .hero__sticker {
+  opacity: 1;
+  transform: none;
 }

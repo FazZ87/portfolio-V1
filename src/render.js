@@ -20,9 +20,11 @@ import { renderFaq } from './components/faq.js';
 import { renderContact } from './components/contact.js';
 import { renderFooter } from './components/footer.js';
 import { renderAvatarChat } from './components/avatarChat.js';
+import { renderIntro } from './components/intro.js';
 
 export function renderPage(content) {
   return `
+    ${renderIntro(content)}
     <a class="skip-link" href="#contenu">${escapeHtml(content.site.skipLink)}</a>
     ${renderHeader(content)}
     <main id="contenu" tabindex="-1">

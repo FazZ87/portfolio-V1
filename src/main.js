@@ -23,6 +23,7 @@ import { initRotator } from './interactions/rotator.js';
 import { initModals } from './interactions/modal.js';
 import { initCopyEmail } from './interactions/copyEmail.js';
 import { initAvatarChat } from './interactions/avatarChat.js';
+import { initIntro } from './interactions/intro.js';
 
 const app = document.getElementById('app');
 
@@ -41,3 +42,6 @@ initCounters();
 initRotator();
 initModals();
 initCopyEmail(content);
+
+// En dernier : l'animation d'ouverture (révèle l'accueil quand elle se termine)
+initIntro(content);
