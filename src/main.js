@@ -1,11 +1,13 @@
 /* =====================================================================
    MAIN.JS — point d'entrée du site
    ---------------------------------------------------------------------
-   1. charge la police et les styles,
+   1. charge les polices et les styles,
    2. affiche la page (si elle n'a pas déjà été générée au build),
    3. branche les interactions.
    ===================================================================== */
-import '@fontsource-variable/nunito/wght.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/inter/wght.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/sections.css';
@@ -13,6 +15,8 @@ import '../styles/sections.css';
 import { content } from './content.js';
 import { renderPage } from './render.js';
 import { initPipeline } from './interactions/pipeline.js';
+import { initThread } from './interactions/thread.js';
+import { initAvatarChat } from './interactions/avatarChat.js';
 import { initLeadNotification } from './interactions/leadNotification.js';
 import { initFlipCard } from './interactions/flipCard.js';
 import { initReveal } from './interactions/reveal.js';
@@ -24,7 +28,10 @@ if (app && !app.querySelector('main')) {
   app.innerHTML = renderPage(content);
 }
 
+// L'avatar écoute le pipeline : on le branche en premier
+initAvatarChat(content);
 initPipeline(content);
+initThread();
 initLeadNotification();
 initFlipCard();
 initReveal();

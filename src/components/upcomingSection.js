@@ -3,17 +3,18 @@
    (Qualification, Découverte, Démo, Objections, Closing)
    aux prochaines étapes du chantier.
    ===================================================================== */
-import { escapeHtml } from '../utils.js';
+import { richText } from '../utils.js';
+import { renderStageMarker } from './stageMarker.js';
 
 export function renderUpcomingSection(stage, index, content) {
   const data = content.upcoming[stage.id] || {};
   return `
   <section class="section section--upcoming" id="${stage.id}" data-stage-section tabindex="-1"
     aria-labelledby="${stage.id}-title">
-    <div class="container reveal">
-      <p class="eyebrow">${escapeHtml(content.header.stepWord)} ${index + 1} · ${escapeHtml(stage.label)}</p>
-      <h2 class="section__title" id="${stage.id}-title">${escapeHtml(data.title || stage.label)}</h2>
-      <p class="section__wip">${escapeHtml(content.upcoming.wip)}</p>
+    ${renderStageMarker(stage, index, content)}
+    <div class="section__body reveal">
+      <h2 class="section__title" id="${stage.id}-title">${richText(data.title || stage.label)}</h2>
+      <p class="section__wip">${richText(content.upcoming.wip)}</p>
     </div>
   </section>`;
 }

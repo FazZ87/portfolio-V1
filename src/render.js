@@ -9,18 +9,26 @@
 import { escapeHtml } from './utils.js';
 import { renderHeader } from './components/header.js';
 import { renderHero } from './components/hero.js';
+import { renderThread } from './components/stageMarker.js';
+import { renderAvatarChat } from './components/avatarChat.js';
 import { renderUpcomingSection } from './components/upcomingSection.js';
 
 export function renderPage(content) {
-  const otherStages = content.pipeline
+  // Étapes 2 à 6 : elles sont reliées par le « fil du deal »
+  const stagesAfterHero = content.pipeline
     .map((stage, index) => ({ stage, index }))
-    .filter(({ stage }) => stage.id !== 'prospection');
+    .filter(({ index }) => index > 0);
+
+  const sections = stagesAfterHero
+    .map(({ stage, index }) => renderUpcomingSection(stage, index, content))
+    .join('');
 
   return `
     <a class="skip-link" href="#contenu">${escapeHtml(content.site.skipLink)}</a>
     ${renderHeader(content)}
     <main id="contenu" tabindex="-1">
       ${renderHero(content)}
-      ${otherStages.map(({ stage, index }) => renderUpcomingSection(stage, index, content)).join('')}
-    </main>`;
+      ${renderThread(sections)}
+    </main>
+    ${renderAvatarChat(content)}`;
 }

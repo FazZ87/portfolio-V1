@@ -1,54 +1,108 @@
 /* =====================================================================
    HERO — étape 1 : PROSPECTION
    ---------------------------------------------------------------------
-   Contient : la notif « Nouveau lead détecté », le titre, les postes
-   visés, les 2 boutons, les mini-chiffres et la carte de visite.
+   Un grand bloc pastel avec :
+   - la notif « Nouveau lead détecté »,
+   - le titre, le sous-titre, les postes visés, les 2 boutons,
+   - une fausse fenêtre CRM (vue pipeline) où le visiteur est le lead,
+   - la carte de visite recto / verso posée par-dessus.
+   Sous le bloc : les mini-chiffres.
    ===================================================================== */
 import { escapeHtml, richText, phoneHref, EXTERNAL } from '../utils.js';
 import { icons } from './icons.js';
-import { renderMascot } from './mascot.js';
 
 /** Notification façon CRM (animée par interactions/leadNotification.js). */
 function renderNotification(notification) {
   return `
-    <div class="lead-notif" role="status" data-lead-notif>
-      <span class="lead-notif__pulse" aria-hidden="true"></span>
-      <div class="lead-notif__body">
-        <p class="lead-notif__title">${escapeHtml(notification.title)}</p>
-        <p class="lead-notif__meta">${escapeHtml(notification.meta)}</p>
-        <p class="lead-notif__welcome" data-lead-welcome>${escapeHtml(notification.welcome)}</p>
-      </div>
-    </div>`;
+    <p class="lead-notif" data-lead-notif>
+      <span class="lead-notif__icon">${icons.bell}</span>
+      <span class="lead-notif__title">${escapeHtml(notification.title)}</span>
+      <span class="lead-notif__meta">${escapeHtml(notification.meta)}</span>
+    </p>`;
 }
 
 /** Les postes visés, en pastilles. */
 function renderTargets(hero) {
-  const tags = hero.targets.map((t) => `<li class="tag">${escapeHtml(t)}</li>`).join('');
+  const chips = hero.targets.map((t) => `<li class="chip">${escapeHtml(t)}</li>`).join('');
   return `
     <div class="hero__targets">
       <p class="hero__targets-label">${escapeHtml(hero.targetLabel)}</p>
-      <ul class="hero__tags" role="list">${tags}</ul>
-      <p class="hero__availability"><span class="hero__dot" aria-hidden="true"></span>${escapeHtml(hero.availability)}</p>
+      <ul class="hero__chips" role="list">${chips}</ul>
     </div>`;
 }
 
-/** Les mini-chiffres sous les boutons. */
-function renderProofs(hero) {
-  const items = hero.proofs
-    .map(
-      (p) => `
-      <li class="hero__proof">
-        <span class="hero__proof-value">${escapeHtml(p.value)}</span>
-        <span class="hero__proof-text"><strong>${escapeHtml(p.unit)}</strong> ${escapeHtml(p.label)}</span>
-      </li>`,
-    )
-    .join('');
+/* ---------- Fausse fenêtre CRM (vue pipeline) ---------- */
+
+/** Une carte « deal » dans une colonne. */
+function crmCard(card, isYou = false) {
+  if (isYou) {
+    return `
+      <div class="crm-card crm-card--you">
+        <div class="crm-card__top">
+          <span class="crm-card__avatar crm-card__avatar--you">?</span>
+          <span class="crm-card__new">Nouveau</span>
+        </div>
+        <p class="crm-card__name">${escapeHtml(card.name)}</p>
+        <p class="crm-card__meta">${escapeHtml(card.meta)}</p>
+        <div class="crm-card__foot">
+          <span class="crm-card__score">${escapeHtml(card.score)}</span>
+          <span class="crm-card__value">${escapeHtml(card.value)}</span>
+        </div>
+      </div>`;
+  }
+  const initials = card.name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
   return `
-    <div class="hero__proofs">
-      <p class="hero__proofs-title">${escapeHtml(hero.proofTitle)}</p>
-      <ul class="hero__proof-list" role="list">${items}</ul>
+    <div class="crm-card">
+      <div class="crm-card__top"><span class="crm-card__avatar">${escapeHtml(initials)}</span></div>
+      <p class="crm-card__name">${escapeHtml(card.name)}</p>
+      <p class="crm-card__meta">${escapeHtml(card.meta)}</p>
     </div>`;
 }
+
+/** Une colonne du pipeline. */
+function crmColumn(stage, cards) {
+  return `
+    <div class="crm-col" data-crm-col="${stage.id}">
+      <div class="crm-col__head">
+        <span class="crm-col__label">${escapeHtml(stage.label)}</span>
+        <span class="crm-col__proba">${stage.probability}%</span>
+      </div>
+      <div class="crm-col__cards">${cards}</div>
+    </div>`;
+}
+
+function renderCrmWindow(content) {
+  const { pipeline, hero } = content;
+  const crm = hero.crm;
+
+  const columns = pipeline
+    .map((stage, i) => {
+      const fakes = crm.fakeCards
+        .filter((c) => c.column === stage.id)
+        .map((c) => crmCard(c))
+        .join('');
+      const you = i === 0 ? crmCard(crm.youCard, true) : '';
+      return crmColumn(stage, you + fakes);
+    })
+    .join('');
+
+  return `
+    <div class="crm-window" role="img" aria-label="${escapeHtml(crm.ariaLabel)}">
+      <div class="crm-window__bar" aria-hidden="true">
+        <span class="crm-window__dots"><span></span><span></span><span></span></span>
+        <span class="crm-window__title">${escapeHtml(crm.windowTitle)}</span>
+        <span class="crm-window__search">${icons.search}</span>
+      </div>
+      <div class="crm-window__board" aria-hidden="true">${columns}</div>
+    </div>`;
+}
+
+/* ---------- Carte de visite ---------- */
 
 /** Une ligne de coordonnées au verso de la carte. */
 function contactRow(label, value, href, external = false) {
@@ -68,11 +122,11 @@ function renderBusinessCard(content) {
       <div class="bizcard__inner">
         <!-- RECTO -->
         <div class="bizcard__face bizcard__face--front" data-face="front">
-          <img class="bizcard__photo" src="${escapeHtml(card.photo)}" alt="${escapeHtml(card.photoAlt)}"
-            width="240" height="240" fetchpriority="high" decoding="async">
+          <img class="bizcard__photo" src="${escapeHtml(person.photo)}" alt="${escapeHtml(person.photoAlt)}"
+            width="160" height="160" decoding="async">
           <div class="bizcard__id">
             <span class="bizcard__badge">${escapeHtml(card.badge)}</span>
-            <p class="bizcard__name">${escapeHtml(person.firstName)} <span>${escapeHtml(person.lastName)}</span></p>
+            <p class="bizcard__name">${escapeHtml(person.firstName)} ${escapeHtml(person.lastName)}</p>
             <p class="bizcard__job">${escapeHtml(person.jobTitle)}</p>
             <p class="bizcard__company">${escapeHtml(person.company)} · ${escapeHtml(person.contract)}</p>
           </div>
@@ -86,11 +140,10 @@ function renderBusinessCard(content) {
               ${contactRow(card.labels.email, links.email, `mailto:${links.email}`)}
               ${contactRow(card.labels.phone, links.phone, links.phone ? phoneHref(links.phone) : '')}
               ${contactRow(card.labels.linkedin, links.linkedinLabel, links.linkedin, true)}
-              ${contactRow(card.labels.city, `${person.city}, ${person.region}`)}
             </dl>
           </div>
           <figure class="bizcard__qr">
-            <img src="${escapeHtml(card.qr)}" alt="${escapeHtml(card.qrAlt)}" width="120" height="120" loading="lazy" decoding="async">
+            <img src="${escapeHtml(card.qr)}" alt="${escapeHtml(card.qrAlt)}" width="96" height="96" loading="lazy" decoding="async">
             <figcaption>${escapeHtml(card.qrCaption)}</figcaption>
           </figure>
         </div>
@@ -103,35 +156,50 @@ function renderBusinessCard(content) {
     </div>`;
 }
 
+/* ---------- Chiffres sous le bloc ---------- */
+function renderProofs(hero) {
+  const items = hero.proofs
+    .map(
+      (p) => `
+      <li class="hero__proof">
+        <span class="hero__proof-value">${escapeHtml(p.value)}</span>
+        <span class="hero__proof-label">${escapeHtml(p.label)}</span>
+      </li>`,
+    )
+    .join('');
+  return `
+    <div class="hero__proofs container">
+      <p class="hero__proofs-title"><span class="dot" aria-hidden="true"></span>${escapeHtml(hero.proofsTitle)}</p>
+      <ul class="hero__proof-list" role="list">${items}</ul>
+      <p class="hero__availability">${escapeHtml(hero.availability)}</p>
+    </div>`;
+}
+
 export function renderHero(content) {
   const { hero, links } = content;
   return `
   <section class="hero" id="prospection" data-stage-section tabindex="-1" aria-labelledby="hero-title">
-    <div class="hero__inner container">
-      <div class="hero__text">
+    <div class="hero__panel grain">
+      <div class="hero__copy">
         ${renderNotification(hero.notification)}
-        <p class="eyebrow">${escapeHtml(hero.eyebrow)}</p>
         <h1 class="hero__title" id="hero-title">${richText(hero.title)}</h1>
         <p class="hero__subtitle">${richText(hero.subtitle)}</p>
         ${renderTargets(hero)}
         <div class="hero__ctas">
           <a class="btn btn--primary" href="${escapeHtml(links.calendly)}" ${EXTERNAL}>
-            ${icons.calendar}${escapeHtml(hero.ctaPrimary)}<span class="visually-hidden"> ${escapeHtml(hero.newTab)}</span>
+            ${icons.calendar}${escapeHtml(hero.ctaPrimary)}<span class="visually-hidden"> ${escapeHtml(content.header.newTab)}</span>
           </a>
           <a class="btn btn--secondary" href="${escapeHtml(links.cv)}" download>
             ${icons.download}${escapeHtml(hero.ctaSecondary)}
           </a>
         </div>
-        ${renderProofs(hero)}
       </div>
 
-      <div class="hero__visual">
-        <div class="hero__mascot" aria-hidden="true">
-          ${renderMascot('hello')}
-          <p class="hero__bubble">${escapeHtml(hero.card.hint)}</p>
-        </div>
+      <div class="hero__stage">
+        ${renderCrmWindow(content)}
         ${renderBusinessCard(content)}
       </div>
     </div>
+    ${renderProofs(hero)}
   </section>`;
 }

@@ -3,7 +3,7 @@
 > Le visiteur est un prospect : le site suit un cycle de vente en 6 étapes,
 > de la prospection au closing.
 
-🚧 **Chantier en cours.** Fait : header, barre de pipeline, hero (Prospection).
+🚧 **Chantier en cours.** Fait : nav + fiche deal, fil du deal, avatar, hero (Prospection).
 Le README complet (personnalisation, liste des TODO, déploiement) arrivera à la fin.
 
 ## Lancer le site en local

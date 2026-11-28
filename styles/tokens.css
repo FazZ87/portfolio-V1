@@ -2,151 +2,194 @@
    TOKENS.CSS — TOUT le design du site est ici.
    ---------------------------------------------------------------------
    Change une valeur ici → elle change partout sur le site.
+   Style : « SaaS premium chaleureux » — fond papier, titres serif,
+   blocs pastel très arrondis, ombres douces, fausses interfaces produit.
    Organisation :
-     1. Palette (les couleurs brutes)
+     1. Palette (couleurs brutes)
      2. Rôles (à quoi sert chaque couleur)  ← le plus utile à modifier
      3. Typographie
      4. Espacements & mise en page
-     5. Formes (rayons, bordures, relief)
-     6. Animations
+     5. Formes, ombres, textures
+     6. Avatar (couleurs de ton avatar : peau, cheveux, tenue)
+     7. Animations
    ===================================================================== */
 
 :root {
   /* ---------------------------------------------------------------
-     1. PALETTE — couleurs du design fourni
+     1. PALETTE
      --------------------------------------------------------------- */
-  --color-eager-green: #58cc02;      /* vert signature : aplats, boutons, barre pipeline */
-  --color-eager-green-hover: #61e002;/* extrapolé : survol des boutons verts */
-  --color-eager-green-edge: #46a302; /* extrapolé : bord « relief » sous les boutons verts */
-  --color-storybook-green: #d7ffb8;  /* fond vert très clair */
-  --color-fresh-leaf: #a5ed6e;       /* vert clair : soulignés, détails */
-  --color-spark-blue: #1cb0f6;       /* bleu vif : détails décoratifs */
-  --color-spark-blue-edge: #1899d6;  /* extrapolé */
-  --color-night-ink: #000437;        /* encre nuit : texte sur fond vert, surfaces sombres */
-  --color-paper-white: #ffffff;      /* fond de page */
-  --color-charcoal: #4b4b4b;         /* titres et textes forts */
-  --color-faded-gray: #afafaf;       /* bordures de boutons secondaires */
+  --color-paper: #fcf9f7;       /* fond de page, blanc cassé chaud */
+  --color-white: #ffffff;
+  --color-ink: #141412;         /* texte principal, boutons noirs */
+  --color-ink-soft: #3b3935;    /* texte fort secondaire */
+  --color-stone: #6b6762;       /* texte courant (contraste 5:1) */
+  --color-pebble: #a29d96;      /* détails décoratifs uniquement */
+  --color-line: #ebe5df;        /* bordures fines */
+  --color-mist: #f4efea;        /* fonds très légers */
 
-  /* Variantes ACCESSIBLES (contraste ≥ WCAG AA sur fond blanc) */
-  --color-green-ink: #3f9b00;        /* vert des grands titres (3,6:1, OK ≥ 24px) */
-  --color-green-ink-strong: #367f00; /* vert des petits textes (5:1) */
-  --color-link-blue: #0b7bb5;        /* bleu des liens et boutons secondaires (4,7:1) */
-  --color-pencil-gray: #6f6f6f;      /* gris des paragraphes (5:1) — design : #777 */
+  /* Pastels des grands blocs (avec un léger grain) */
+  --color-sky: #c4def5;
+  --color-sky-deep: #9cc8ee;
+  --color-lavender: #cdd3f8;
+  --color-butter: #f6e8ad;
+  --color-peach: #fde3d1;
+  --color-mint: #cfeedd;
+  --color-rose: #f7d5dd;
 
-  /* Neutres extrapolés */
-  --color-line-gray: #e5e5e5;        /* bordures des cartes */
-  --color-cloud-gray: #f7f7f7;       /* fonds très légers */
-  --color-blue-wash: #ddf4ff;        /* fond bleu très clair (badge « en cours ») */
+  /* Accents */
+  --color-cobalt: #2f5bea;      /* liens, étape active (5,5:1) */
+  --color-cobalt-soft: #e3e9fd;
+  --color-green: #1a8a4a;       /* « gagné », étapes validées (4,9:1) */
+  --color-green-bright: #35c46d;/* points « en ligne », remplissages */
+  --color-green-soft: #dff5e7;
+  --color-amber: #b26a00;
+  --color-amber-soft: #fdf0d8;
 
   /* ---------------------------------------------------------------
-     2. RÔLES — modifie plutôt ici pour changer le look
+     2. RÔLES
      --------------------------------------------------------------- */
-  --bg-page: var(--color-paper-white);
-  --bg-surface: var(--color-paper-white);
-  --bg-soft: var(--color-cloud-gray);
-  --bg-highlight: var(--color-storybook-green);
-  --bg-accent: var(--color-eager-green);
+  --bg-page: var(--color-paper);
+  --bg-surface: var(--color-white);
+  --bg-soft: var(--color-mist);
+  --bg-hero: var(--color-sky);
+  --bg-glass: rgb(255 255 255 / 0.72);
 
-  --text-strong: var(--color-charcoal);
-  --text-body: var(--color-pencil-gray);
-  --text-heading-accent: var(--color-green-ink);
-  --text-accent-small: var(--color-green-ink-strong);
-  --text-on-accent: var(--color-night-ink);
-  --text-link: var(--color-link-blue);
+  --text-strong: var(--color-ink);
+  --text-body: var(--color-stone);
+  --text-soft: var(--color-ink-soft);
+  --text-accent: var(--color-cobalt);
+  --text-success: var(--color-green);
+  --text-on-dark: var(--color-white);
 
-  --border-default: var(--color-line-gray);
-  --border-strong: var(--color-faded-gray);
-  --focus-ring-color: var(--color-link-blue);
+  --btn-primary-bg: var(--color-ink);
+  --btn-primary-text: var(--color-white);
+  --btn-secondary-bg: var(--color-white);
+  --btn-secondary-text: var(--color-ink);
+
+  --border-default: var(--color-line);
+  --focus-ring-color: var(--color-cobalt);
+
+  --thread-track: var(--color-line);
+  --thread-fill: var(--color-ink);
+  --thread-node-done: var(--color-green);
 
   /* ---------------------------------------------------------------
      3. TYPOGRAPHIE
-     Police : Nunito (remplace les polices propriétaires du design),
-     hébergée avec le site — aucun appel à Google.
+     Titres : Instrument Serif (élégant, éditorial)
+     Texte  : Inter (sobre, très lisible)
+     Les 2 polices sont hébergées avec le site, sans appel à Google.
      --------------------------------------------------------------- */
-  --font-display: 'Nunito Variable', 'Nunito', ui-rounded, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Nunito Variable', 'Nunito', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
+  --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --font-weight-extrabold: 800;
-  --font-weight-black: 900;   /* grands titres */
 
-  /* Tailles — clamp(min mobile, fluide, max desktop) */
-  --text-caption: 13px;
+  /* Tailles — clamp(min mobile, fluide, max grand écran) */
+  --text-caption: 12.5px;
   --text-small: 14px;
-  --text-nav-label: 15px;
+  --text-ui: 15px;
   --text-body-size: 17px;
-  --text-subheading: 19px;
-  --text-heading-sm: clamp(24px, 1.6vw + 18px, 32px);
-  --text-heading: clamp(34px, 2.6vw + 24px, 48px);
-  --text-display: clamp(40px, 4.4vw + 24px, 64px);
+  --text-lead: clamp(18px, 0.5vw + 16px, 21px);
+  --text-heading-sm: clamp(26px, 1.5vw + 20px, 34px);
+  --text-heading: clamp(38px, 3.4vw + 24px, 64px);
+  --text-display: clamp(46px, 5.6vw + 22px, 96px);
 
-  /* Interlignages */
-  --leading-tight: 1.18;     /* textes courts (design) */
-  --leading-caption: 1.23;
-  --leading-nav-label: 1.33;
-  --leading-heading: 1.2;
-  --leading-prose: 1.5;      /* extrapolé : paragraphes longs, plus lisibles */
+  --leading-tight: 1.2;
+  --leading-display: 1;
+  --leading-heading: 1.05;
+  --leading-prose: 1.6;
 
-  /* Espacement des lettres */
-  --tracking-heading: -0.02em;
-  --tracking-caps: 0.053em;  /* labels en MAJUSCULES */
+  --tracking-display: -0.012em;
+  --tracking-ui: -0.011em;
+  --tracking-caps: 0.06em;
 
   /* ---------------------------------------------------------------
      4. ESPACEMENTS & MISE EN PAGE (base 4 px)
      --------------------------------------------------------------- */
-  --spacing-4: 4px;
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-  --spacing-16: 16px;
-  --spacing-24: 24px;
-  --spacing-32: 32px;
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-64: 64px;
-  --spacing-80: 80px;
-  --spacing-96: 96px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-128: 128px;
 
   --page-max-width: 1200px;
-  --page-gutter: clamp(16px, 3vw, 32px);       /* marge sur les côtés */
-  --section-gap: clamp(80px, 9vw, 120px);      /* espace entre sections */
-  --card-padding: clamp(16px, 2vw, 24px);
-  --element-gap: 12px;
-
-  --header-height: 64px;
-  --header-height-desktop: 76px;
+  --page-gutter: clamp(20px, 4vw, 40px);
+  --panel-inset: clamp(8px, 1.4vw, 20px);     /* marge des grands blocs pastel */
+  --section-gap: clamp(96px, 11vw, 160px);
+  --nav-offset: 12px;                          /* distance nav ↔ haut de l'écran */
+  --nav-height: 60px;
+  --thread-indent: 88px;                       /* décalage du contenu à droite du fil */
 
   /* ---------------------------------------------------------------
-     5. FORMES — rayons, bordures, relief « sticker »
+     5. FORMES, OMBRES, TEXTURES
      --------------------------------------------------------------- */
-  --radius-sm: 12px;          /* boutons, liens, pastilles (design) */
-  --radius-card: 16px;        /* extrapolé : cartes */
-  --radius-round: 999px;      /* cercles */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
 
-  --border-width: 2px;        /* bordures épaisses du design */
-  --relief-size: 4px;         /* hauteur du relief sous les boutons */
-  --relief-primary: 0 var(--relief-size) 0 var(--color-eager-green-edge);
-  --relief-secondary: 0 var(--relief-size) 0 var(--border-strong);
-  --relief-card: 0 var(--relief-size) 0 var(--border-default);
+  --shadow-sm: 0 1px 2px rgb(20 20 18 / 0.06);
+  --shadow-md: 0 1px 2px rgb(20 20 18 / 0.05), 0 10px 28px -8px rgb(20 20 40 / 0.14);
+  --shadow-lg: 0 2px 4px rgb(20 20 18 / 0.04), 0 28px 64px -16px rgb(20 20 50 / 0.28);
+  --shadow-nav: 0 1px 1px rgb(20 20 18 / 0.04), 0 12px 32px -12px rgb(20 20 50 / 0.18);
 
-  --focus-ring: 3px solid var(--focus-ring-color);
+  --blur-glass: blur(18px) saturate(1.5);
+
+  /* Grain « papier » posé sur les blocs pastel (mettre none pour l'enlever) */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-opacity: 0.18;
+
+  --focus-ring: 2px solid var(--focus-ring-color);
   --focus-offset: 3px;
 
   /* ---------------------------------------------------------------
-     6. ANIMATIONS
+     6. AVATAR — adapte-le à ton look !
+     --------------------------------------------------------------- */
+  --avatar-bg: var(--color-sky);
+  --avatar-skin: #f0c7a8;          /* TODO: ta couleur de peau */
+  --avatar-skin-shade: #dfa784;
+  --avatar-hair: #3a2a22;          /* TODO: ta couleur de cheveux */
+  --avatar-hair-shine: #5a4233;
+  --avatar-jacket: #2c3a5e;        /* TODO: la couleur de ta tenue */
+  --avatar-jacket-shade: #222d4a;
+  --avatar-shirt: #ffffff;
+  --avatar-eyes: #1b1a19;
+  --avatar-mouth: #7a3b2e;
+  --avatar-blush: #f2a39a;
+  --avatar-prop: var(--color-ink);   /* casque, stylo… */
+  --avatar-prop-accent: var(--color-cobalt);
+
+  /* ---------------------------------------------------------------
+     7. ANIMATIONS
      --------------------------------------------------------------- */
   --duration-fast: 150ms;
-  --duration-base: 250ms;
-  --duration-slow: 600ms;
-  --duration-flip: 700ms;
-  --delay-notification: 700ms;   /* avant l'apparition de la notif */
-  --delay-welcome: 1500ms;       /* avant « Bienvenue, c'est toi le lead » */
+  --duration-base: 280ms;
+  --duration-slow: 700ms;
+  --duration-flip: 800ms;
+  --delay-notification: 500ms;   /* avant l'apparition de la notif */
+  --delay-avatar: 1400ms;        /* avant le 1er message de l'avatar */
+  --duration-typing: 1100ms;     /* « Alex est en train d'écrire… » */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   /* Couches (z-index) */
-  --z-header: 100;
+  --z-thread: 1;
+  --z-avatar: 90;
+  --z-nav: 100;
   --z-dropdown: 110;
   --z-modal: 200;
 }
@@ -159,6 +202,7 @@
     --duration-slow: 1ms;
     --duration-flip: 1ms;
     --delay-notification: 0ms;
-    --delay-welcome: 0ms;
+    --delay-avatar: 0ms;
+    --duration-typing: 0ms;
   }
 }

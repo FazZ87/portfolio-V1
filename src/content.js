@@ -8,8 +8,8 @@
    - Garde les guillemets autour des textes : 'mon texte'.
      Si ton texte contient une apostrophe, utilise des guillemets
      doubles : "c'est moi" (ou des backticks `c'est moi`).
-   - Mets un mot entre *étoiles* pour le surligner en vert
-     (ex. 'Je transforme des inconnus en *clients*.').
+   - Mets un mot entre *étoiles* pour le mettre en valeur
+     (italique dans les titres : 'Je transforme des inconnus en *clients*.').
    - Chaque info inventée est marquée  // TODO: à remplacer
      → fais une recherche « TODO » dans ce fichier pour toutes les voir.
    ===================================================================== */
@@ -20,12 +20,13 @@
 const person = {
   firstName: 'Alex',
   lastName: '[NOM]', // TODO: à remplacer (ton nom de famille)
-  initials: 'A.', // TODO: à remplacer (tes initiales, ex. 'AR')
   jobTitle: 'Commercial B2B SaaS',
   company: 'LIJE Technologies',
   contract: 'Alternance',
   city: 'Limoges',
   region: 'Nouvelle-Aquitaine',
+  photo: 'images/photo-alex.svg', // TODO: remplace par ta photo (ex. images/photo-alex.jpg, carrée)
+  photoAlt: 'Portrait d’Alex',
 };
 
 const links = {
@@ -48,50 +49,99 @@ const site = {
   url: 'https://TON-SITE.netlify.app', // TODO: à remplacer (l'adresse finale de ton site, sans / à la fin)
   ogImage: '/images/og-image.png', // TODO: remplace public/images/og-image.png (1200 × 630 px)
   skipLink: 'Aller au contenu',
-  noJs: 'Le site fonctionne sans JavaScript, mais les animations ont besoin de lui.',
 };
 
 /* ---------------------------------------------------------------------
    3. LE PIPELINE — les 6 étapes du site (= les 6 sections)
    ---------------------------------------------------------------------
-   - id : ne change pas (sert aux liens internes)
-   - label : nom affiché dans la barre
-   - probability : « probabilité de closing » affichée sur mobile
+   - id          : ne change pas (sert aux liens internes)
+   - label       : nom de l'étape
+   - probability : probabilité de closing affichée dans la fiche deal
+   - nextAction  : « prochaine action » affichée dans la fiche deal
+   - avatar.says : ce que ton avatar dit quand le visiteur arrive ici
+   - avatar.pose : l'accessoire de l'avatar (headset, clipboard, map,
+                   laptop, shield, pen) — ne pas inventer d'autre nom
    --------------------------------------------------------------------- */
 const pipeline = [
-  { id: 'prospection', label: 'Prospection', probability: 10 },
-  { id: 'qualification', label: 'Qualification', probability: 25 },
-  { id: 'decouverte', label: 'Découverte', probability: 45 },
-  { id: 'demo', label: 'Démo', probability: 65 },
-  { id: 'objections', label: 'Objections', probability: 85 },
-  { id: 'closing', label: 'Closing', probability: 100 },
+  {
+    id: 'prospection',
+    label: 'Prospection',
+    probability: 10,
+    nextAction: 'Faire connaissance',
+    avatar: { pose: 'headset', says: 'Oh, un nouveau lead ! Bienvenue, c’est toi 👋' },
+  },
+  {
+    id: 'qualification',
+    label: 'Qualification',
+    probability: 25,
+    nextAction: 'Vérifier le fit',
+    avatar: { pose: 'clipboard', says: 'On se qualifie mutuellement ? Voici ma fiche.' },
+  },
+  {
+    id: 'decouverte',
+    label: 'Découverte',
+    probability: 45,
+    nextAction: 'Creuser le parcours',
+    avatar: { pose: 'map', says: 'Petit tour de mon parcours, chiffres à l’appui.' },
+  },
+  {
+    id: 'demo',
+    label: 'Démo',
+    probability: 65,
+    nextAction: 'Montrer des preuves',
+    avatar: { pose: 'laptop', says: 'Place à la démo. Partage d’écran en cours… 💻' },
+  },
+  {
+    id: 'objections',
+    label: 'Objections',
+    probability: 85,
+    nextAction: 'Lever les doutes',
+    avatar: { pose: 'shield', says: 'Vas-y, balance tes objections. Je suis prêt.' },
+  },
+  {
+    id: 'closing',
+    label: 'Closing',
+    probability: 100,
+    nextAction: 'Caler un call de 15 min',
+    avatar: { pose: 'pen', says: 'Deal en bonne voie. On signe ? ✍️' },
+  },
 ];
 
 /* ---------------------------------------------------------------------
-   4. HEADER (barre du haut)
+   4. NAVIGATION + FICHE DEAL (barre flottante en haut)
    --------------------------------------------------------------------- */
 const header = {
-  logoLabel: `${person.firstName} ${person.lastName} — retour en haut`,
-  pipelineLabel: 'Pipeline de vente : navigation dans le site',
-  stepWord: 'Étape',
-  probabilityWord: 'deal à', // affiché sur mobile : « Étape 2/6 · deal à 25 % »
-  menuOpenLabel: 'Voir les 6 étapes du pipeline',
+  homeLabel: 'Retour en haut',
+  dealTitle: 'Deal : toi × Alex',
+  stageWord: 'Étape',
+  probabilityLabel: 'Probabilité de closing',
+  nextActionLabel: 'Prochaine action',
+  stagesTitle: 'Les 6 étapes du pipeline',
+  navLabel: 'Pipeline de vente : navigation dans le site',
   cta: 'On cale un call ?',
-  ctaShort: 'Un call ?', // version courte affichée sur mobile
+  ctaShort: 'Un call ?',
+  newTab: '(nouvel onglet)',
 };
 
 /* ---------------------------------------------------------------------
-   5. HERO — étape 1 : PROSPECTION
+   5. AVATAR (le petit toi qui suit le visiteur en bas à droite)
+   --------------------------------------------------------------------- */
+const avatar = {
+  name: person.firstName,
+  status: 'En ligne · répond en 2 min', // petite blague de live chat
+  openLabel: 'Afficher le message d’Alex',
+  closeLabel: 'Masquer le message',
+  typingLabel: 'Alex est en train d’écrire…',
+};
+
+/* ---------------------------------------------------------------------
+   6. HERO — étape 1 : PROSPECTION
    --------------------------------------------------------------------- */
 const hero = {
-  // La notif façon CRM qui apparaît en haut
   notification: {
-    title: '🔔 Nouveau lead détecté',
+    title: 'Nouveau lead détecté',
     meta: 'à l’instant · source : ton navigateur',
-    welcome: 'Bienvenue, c’est toi le lead 👀',
   },
-
-  eyebrow: 'Étape 1 · Prospection',
 
   // Titre principal. Variantes possibles (copie-colle celle que tu préfères) :
   //   'Les leads froids, je les *réchauffe*.'
@@ -101,8 +151,7 @@ const hero = {
   subtitle:
     'Commercial B2B SaaS en alternance · Prospection, démo, closing. Basé à Limoges.',
 
-  // Les postes visés (affichés en pastilles)
-  targetLabel: '🎯 Je vise :',
+  targetLabel: 'Je vise',
   targets: [
     'Commercial IT',
     "Chargé d'affaires IT",
@@ -113,23 +162,38 @@ const hero = {
 
   ctaPrimary: 'Réserver 15 min',
   ctaSecondary: 'Télécharger mon CV',
-  newTab: '(nouvel onglet)',
 
-  // Mini-preuves chiffrées sous les boutons
-  proofTitle: 'En ce moment chez LIJE Technologies',
+  // La fausse fenêtre CRM sous le titre (vue « pipeline »)
+  crm: {
+    windowTitle: 'Pipeline · Recrutement 2027',
+    ariaLabel: 'Illustration : un tableau de pipeline où tu es le nouveau lead',
+    youCard: {
+      name: 'Toi',
+      meta: 'Recruteur · entreprise IT',
+      score: '🔥 Lead chaud',
+      value: '1 entretien',
+    },
+    // Autres cartes pour remplir le tableau (pure décoration)
+    fakeCards: [
+      { column: 'qualification', name: 'ESN régionale', meta: 'Chargé d’affaires IT' },
+      { column: 'decouverte', name: 'Intégrateur cloud', meta: 'Business Developer' },
+      { column: 'demo', name: 'Éditeur SaaS', meta: 'Account Executive' },
+      { column: 'closing', name: 'LIJE Technologies', meta: 'Alternance ✅' },
+    ],
+  },
+
+  // Mini-preuves chiffrées
+  proofsTitle: 'En ce moment chez LIJE Technologies',
   proofs: [
-    { value: '60', unit: 'appels / sem.', label: 'en prospection' }, // TODO: à remplacer
-    { value: '35', unit: 'démos', label: 'réalisées en visio' }, // TODO: à remplacer
-    { value: '9', unit: 'deals', label: 'signés' }, // TODO: à remplacer
+    { value: '60', label: 'appels / semaine' }, // TODO: à remplacer
+    { value: '35', label: 'démos en visio' }, // TODO: à remplacer
+    { value: '9', label: 'deals signés' }, // TODO: à remplacer
   ],
 
   // La carte de visite qui se retourne
   card: {
     flipLabel: 'Retourner la carte',
     flipBackLabel: 'Revoir le recto',
-    hint: 'Psst… retourne ma carte !',
-    photo: 'images/photo-alex.svg', // TODO: remplace par ta photo (ex. images/photo-alex.jpg)
-    photoAlt: `Portrait de ${person.firstName}`,
     badge: 'Lead chaud 🔥',
     backTitle: 'On reste en contact ?',
     qr: 'images/qr-placeholder.svg', // TODO: génère un QR code vers ton LinkedIn ou ton site
@@ -137,25 +201,23 @@ const hero = {
     qrCaption: 'Scanne-moi, je ne mords pas.',
     labels: { email: 'Email', phone: 'Tél.', linkedin: 'LinkedIn', city: 'Ville' },
   },
-
-  mascotAlt: '', // mascotte décorative : laisser vide
 };
 
 /* ---------------------------------------------------------------------
-   6. SECTIONS SUIVANTES — provisoire 🚧
+   7. SECTIONS SUIVANTES — provisoire 🚧
    (seront remplies aux prochaines étapes du chantier)
    --------------------------------------------------------------------- */
 const upcoming = {
-  qualification: { title: 'Fiche lead : Alex' },
-  decouverte: { title: 'Mon parcours, côté CRM' },
-  demo: { title: 'Place à la démo' },
-  objections: { title: 'Tes objections, mes réponses.' },
-  closing: { title: 'Alors, on signe ?' },
+  qualification: { title: 'Fiche lead : *Alex*' },
+  decouverte: { title: 'Mon parcours, *côté CRM*' },
+  demo: { title: 'Place à la *démo*' },
+  objections: { title: 'Tes objections, *mes réponses*.' },
+  closing: { title: 'Alors, on *signe* ?' },
   wip: '🚧 Section en construction : prochaine étape du chantier.',
 };
 
 /* ---------------------------------------------------------------------
    EXPORT — ne pas modifier
    --------------------------------------------------------------------- */
-export const content = { person, links, site, pipeline, header, hero, upcoming };
+export const content = { person, links, site, pipeline, header, avatar, hero, upcoming };
 export default content;
