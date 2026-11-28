@@ -20,6 +20,11 @@ import { initAvatarChat } from './interactions/avatarChat.js';
 import { initLeadNotification } from './interactions/leadNotification.js';
 import { initFlipCard } from './interactions/flipCard.js';
 import { initReveal } from './interactions/reveal.js';
+import { initKpi } from './interactions/kpi.js';
+import { initModals } from './interactions/modal.js';
+import { initAnnotatedMail } from './interactions/annotatedMail.js';
+import { initSimulator } from './interactions/simulator.js';
+import { initSignature } from './interactions/signature.js';
 
 const app = document.getElementById('app');
 
@@ -31,7 +36,12 @@ if (app && !app.querySelector('main')) {
 // L'avatar écoute le pipeline : on le branche en premier
 initAvatarChat(content);
 initPipeline(content);
-initThread();
+initThread(); // ne fait rien si pipelineUi vaut false
 initLeadNotification();
 initFlipCard();
 initReveal();
+initKpi();
+initModals();
+initAnnotatedMail();
+initSimulator(content);
+initSignature(content);

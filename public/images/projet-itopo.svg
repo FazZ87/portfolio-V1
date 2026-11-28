@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <!-- PLACEHOLDER : remplace par une capture anonymisée d'i-Topo ou un visuel -->
+  <rect x="40" y="30" width="400" height="250" rx="18" fill="#fff"/>
+  <rect x="40" y="30" width="400" height="34" rx="18" fill="#f4efea"/>
+  <rect x="40" y="48" width="400" height="16" fill="#f4efea"/>
+  <circle cx="62" cy="47" r="5" fill="#f1b8ae"/><circle cx="78" cy="47" r="5" fill="#f2d899"/><circle cx="94" cy="47" r="5" fill="#b7dcb4"/>
+  <rect x="60" y="84" width="150" height="176" rx="12" fill="#e3e9fd"/>
+  <path d="M74 230 L110 180 L140 205 L170 140 L196 160" stroke="#2f5bea" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="170" cy="140" r="7" fill="#2f5bea"/>
+  <rect x="228" y="84" width="192" height="40" rx="10" fill="#f4efea"/>
+  <rect x="228" y="136" width="192" height="40" rx="10" fill="#f4efea"/>
+  <rect x="228" y="188" width="120" height="40" rx="10" fill="#dff5e7"/>
+  <rect x="242" y="98" width="90" height="12" rx="6" fill="#c9c3bc"/>
+  <rect x="242" y="150" width="120" height="12" rx="6" fill="#c9c3bc"/>
+  <rect x="242" y="202" width="80" height="12" rx="6" fill="#1a8a4a"/>
+  <text x="240" y="252" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6b6762">Visuel à remplacer</text>
+</svg>

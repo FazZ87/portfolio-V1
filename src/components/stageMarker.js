@@ -10,7 +10,8 @@
 import { escapeHtml } from '../utils.js';
 import { icons } from './icons.js';
 
-export function renderThread(sectionsHtml) {
+export function renderThread(sectionsHtml, enabled = true) {
+  if (!enabled) return `<div class="thread thread--off">${sectionsHtml}</div>`;
   return `
     <div class="thread" data-thread>
       <div class="thread__line" aria-hidden="true">
@@ -22,6 +23,12 @@ export function renderThread(sectionsHtml) {
 
 export function renderStageMarker(stage, index, content) {
   const num = String(index + 1).padStart(2, '0');
+
+  // Format classique : un simple petit titre au-dessus de la section
+  if (!content.settings.pipelineUi) {
+    return `<p class="section__eyebrow">${num} · ${escapeHtml(stage.navLabel)}</p>`;
+  }
+
   return `
     <div class="stage-marker" data-thread-node>
       <span class="stage-marker__node" aria-hidden="true">

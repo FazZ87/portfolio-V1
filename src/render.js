@@ -10,17 +10,30 @@ import { escapeHtml } from './utils.js';
 import { renderHeader } from './components/header.js';
 import { renderHero } from './components/hero.js';
 import { renderThread } from './components/stageMarker.js';
+import { renderQualification } from './components/qualification.js';
+import { renderDiscovery } from './components/discovery.js';
+import { renderDemo, renderProjectModals } from './components/demo.js';
+import { renderObjections } from './components/objections.js';
+import { renderClosing } from './components/closing.js';
+import { renderFooter } from './components/footer.js';
 import { renderAvatarChat } from './components/avatarChat.js';
-import { renderUpcomingSection } from './components/upcomingSection.js';
+
+// Une fonction de rendu par étape du pipeline (id → fonction)
+const sectionRenderers = {
+  qualification: renderQualification,
+  decouverte: renderDiscovery,
+  demo: renderDemo,
+  objections: renderObjections,
+  closing: renderClosing,
+};
 
 export function renderPage(content) {
   // Étapes 2 à 6 : elles sont reliées par le « fil du deal »
-  const stagesAfterHero = content.pipeline
-    .map((stage, index) => ({ stage, index }))
-    .filter(({ index }) => index > 0);
-
-  const sections = stagesAfterHero
-    .map(({ stage, index }) => renderUpcomingSection(stage, index, content))
+  const sections = content.pipeline
+    .map((stage, index) => {
+      const render = sectionRenderers[stage.id];
+      return render ? render(stage, index, content) : '';
+    })
     .join('');
 
   return `
@@ -28,7 +41,9 @@ export function renderPage(content) {
     ${renderHeader(content)}
     <main id="contenu" tabindex="-1">
       ${renderHero(content)}
-      ${renderThread(sections)}
+      ${renderThread(sections, content.settings.pipelineUi)}
     </main>
+    ${renderFooter(content)}
+    ${renderProjectModals(content)}
     ${renderAvatarChat(content)}`;
 }

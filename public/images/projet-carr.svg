@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <!-- PLACEHOLDER : remplace par un visuel du club (logo, affiche…) -->
+  <path d="M240 44 l84 26 v72 c0 58 -40 92 -84 112 c-44 -20 -84 -54 -84 -112 v-72 z" fill="#fff"/>
+  <path d="M240 64 l64 20 v58 c0 44 -30 72 -64 88 c-34 -16 -64 -44 -64 -88 v-58 z" fill="#141412"/>
+  <text x="240" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-style="italic" fill="#fff">CARR</text>
+  <circle cx="370" cy="214" r="30" fill="#fff" stroke="#141412" stroke-width="4"/>
+  <path d="M370 196 l12 9 -5 14 h-14 l-5 -14 z" fill="#141412"/>
+  <rect x="78" y="190" width="70" height="46" rx="8" fill="#fff"/>
+  <rect x="88" y="202" width="50" height="8" rx="4" fill="#cfeedd"/>
+  <rect x="88" y="216" width="34" height="8" rx="4" fill="#e5dfd8"/>
+  <text x="240" y="286" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#3b3935">Visuel à remplacer</text>
+</svg>

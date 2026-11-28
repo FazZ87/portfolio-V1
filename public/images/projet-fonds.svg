@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <!-- PLACEHOLDER : remplace par une capture du jeu Fonds de Commerce -->
+  <rect x="120" y="70" width="240" height="180" rx="14" fill="#fff"/>
+  <path d="M110 112 h260 l-16 -46 h-228 z" fill="#141412"/>
+  <path d="M126 112 q19 26 38 0 q19 26 38 0 q19 26 38 0 q19 26 38 0 q19 26 38 0 q19 26 38 0" fill="#fde3d1" stroke="#141412" stroke-width="3"/>
+  <rect x="150" y="150" width="70" height="100" rx="8" fill="#cdd3f8"/>
+  <rect x="244" y="150" width="90" height="56" rx="8" fill="#cfeedd"/>
+  <circle cx="380" cy="230" r="26" fill="#f6e8ad" stroke="#b26a00" stroke-width="4"/>
+  <text x="380" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#b26a00">€</text>
+  <circle cx="98" cy="214" r="18" fill="#f6e8ad" stroke="#b26a00" stroke-width="3"/>
+  <text x="240" y="284" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6b6762">Visuel à remplacer</text>
+</svg>

@@ -7,9 +7,8 @@
 
 export function initThread() {
   const thread = document.querySelector('[data-thread]');
-  if (!thread) return;
-
-  const fill = thread.querySelector('[data-thread-fill]');
+  const fill = thread?.querySelector('[data-thread-fill]');
+  if (!fill) return; // format pipeline désactivé dans content.js
   const nodes = [...thread.querySelectorAll('[data-thread-node]')];
   let ticking = false;
 

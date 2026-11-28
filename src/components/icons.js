@@ -17,3 +17,9 @@ export const icons = {
   search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', 'icon-search'),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>', 'icon-close'),
 };
+
+// Icônes supplémentaires
+icons.plus = svg('<path d="M12 5v14M5 12h14"/>', 'icon-plus');
+icons.mail = svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>');
+icons.linkedin = svg('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"/>');
+icons.pen = svg('<path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/>');

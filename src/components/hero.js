@@ -187,7 +187,7 @@ export function renderHero(content) {
         ${renderTargets(hero)}
         <div class="hero__ctas">
           <a class="btn btn--primary" href="${escapeHtml(links.calendly)}" ${EXTERNAL}>
-            ${icons.calendar}${escapeHtml(hero.ctaPrimary)}<span class="visually-hidden"> ${escapeHtml(content.header.newTab)}</span>
+            ${icons.calendar}${escapeHtml(hero.ctaPrimary)}<span class="visually-hidden"> ${escapeHtml(content.site.newTab)}</span>
           </a>
           <a class="btn btn--secondary" href="${escapeHtml(links.cv)}" download>
             ${icons.download}${escapeHtml(hero.ctaSecondary)}
